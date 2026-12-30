@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Spark Auto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080b'/%3E%3Cpath d='M6 20l3-8h14l3 8v4H6z' fill='none' stroke='%2335c8ff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='24' r='2.5' fill='%2335c8ff'/%3E%3Ccircle cx='21' cy='24' r='2.5' fill='%2335c8ff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span id="vehicle-name">Spark Auto</span><span id="demo-flag" class="flag" hidden>Demo</span></div>
+    <div class="tools" role="toolbar" aria-label="View">
+      <label class="slider">Explode <input id="explode" type="range" min="0" max="100" value="0" aria-label="Exploded view amount" /></label>
+      <button id="xray" class="toggle" aria-pressed="false">X-ray</button>
+      <button id="hood" class="toggle" aria-pressed="false">Hood</button>
+      <button id="reset">Reset view</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel parts" id="parts-panel" aria-label="Parts">
+      <input id="search" type="search" placeholder="Search parts" aria-label="Search parts" autocomplete="off" />
+      <div id="parts-list" class="scroll"></div>
+    </aside>
+
+    <section class="stage">
+      <canvas id="view" aria-label="3D view of the vehicle"></canvas>
+      <div id="load-note" class="note">Loading the vehicle…</div>
+    </section>
+
+    <aside class="panel side" aria-label="Details">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="parts" class="only-small" aria-selected="false">Parts</button>
+        <button role="tab" data-tab="part" aria-selected="true">Part</button>
+        <button role="tab" data-tab="scan" aria-selected="false">Scan</button>
+        <button role="tab" data-tab="chat" aria-selected="false">Repair chat</button>
+      </nav>
+      <div id="tab-parts" class="tab parts-tab" hidden></div>
+      <div id="tab-part" class="tab scroll"><p class="hint">Tap a part on the vehicle or pick one from the list.</p></div>
+      <div id="tab-scan" class="tab scroll" hidden>
+        <button id="scan-go" class="primary">Scan for trouble codes</button>
+        <div id="scan-out"><p class="hint">Reads stored, pending and permanent codes. It never clears codes or changes anything on the vehicle.</p></div>
+      </div>
+      <div id="tab-chat" class="tab chat" hidden>
+        <div id="chat-context" class="chips"></div>
+        <div id="chat-log" class="scroll" aria-live="polite"></div>
+        <form id="chat-form">
+          <textarea id="chat-input" rows="2" placeholder="Ask about a code, a part or a job" aria-label="Your question"></textarea>
+          <button class="primary" type="submit">Ask</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
