@@ -4,9 +4,12 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
-# your own vehicles and documents stay on your machine unless you choose to add them
-data/vehicles/*
-!data/vehicles/demo-pickup/
-my_vehicle_docs/*
-!my_vehicle_docs/README.md
-!my_vehicle_docs/EXAMPLE_demo_pickup_notes.md
+# your log, scans and manual index
+my_data/
+# your own cars and manuals stay on your computer unless you choose to add them
+vehicles/*
+!vehicles/README.md
+!vehicles/demo-pickup/
+# keys for https
+*.pem
+*.key

@@ -1,0 +1,617 @@
+{
+ "name": "Demo Pickup",
+ "about": "Made-up 4-door truck with a V6",
+ "kind": "truck",
+ "demo": true,
+ "front": "+z",
+ "model": "demo_pickup.glb",
+ "note": "This truck doesn't exist. Its shape, notes and numbers were made up for this demo.",
+ "parts": {
+  "purge_valve": {"plain": "A small electric valve that lets stored gas vapor into the engine to be burned. When it sticks, you get EVAP codes, a rough start after filling up, or a gas smell.", "held": "One bolt and two hose clamps. The plug has a push tab.", "place": "Top of the engine, driver's side, next to the intake.", "words": ["evap valve", "vsv", "purge solenoid", "canister purge"], "codes": ["P0441", "P0443", "P0444", "P0445", "P0496"], "specs": [{"what": "Purge valve bolt", "value": "71 in-lb", "source": "demo_service_notes.md"}]},
+  "purge_hose": {"plain": "Carries gas vapor from the purge valve into the intake. A crack here lets in extra air.", "held": "Spring clamps at both ends.", "words": ["vapor hose", "evap hose"], "codes": ["P0441"]},
+  "evap_canister": {"plain": "A box of charcoal that soaks up gas vapor from the tank until the engine can burn it. Topping off the tank can flood it.", "held": "Bolted to the frame, with push-on hoses.", "place": "Under the bed, near the gas tank.", "words": ["charcoal canister"], "codes": ["P0440", "P0442", "P0446", "P0455", "P0456"]},
+  "vent_valve": {"layer": "evap", "plain": "Lets fresh air into the canister, and closes so the car can test itself for leaks.", "held": "Twists or bolts onto the canister.", "place": "On the canister.", "words": ["canister vent", "vent solenoid"], "codes": ["P0446", "P0447", "P0448", "P0449"]},
+  "vapor_line": {"layer": "evap", "plain": "The long pipe that carries gas vapor from the back of the truck to the engine.", "held": "Clips along the frame.", "codes": ["P0442", "P0455", "P0456"]},
+  "fuel_tank_pressure_sensor": {"layer": "evap", "plain": "Tells the computer the pressure in the gas tank, so it can spot leaks.", "held": "Pushes into a rubber seal on top of the tank.", "words": ["tank sensor", "ftp sensor"], "codes": ["P0450", "P0451", "P0452", "P0453"]},
+  "fuel_cap": {"plain": "Seals the gas tank. A loose or cracked cap is the cheapest cause of an EVAP code.", "held": "Turns on by hand until it clicks.", "place": "Behind the fuel door.", "words": ["gas cap"], "codes": ["P0457", "P0455", "P0442", "P0456"]},
+  "fuel_filler_neck": {"plain": "The pipe from the gas cap down to the tank.", "held": "Hose clamps at the tank end.", "words": ["filler pipe"], "codes": ["P0455"]},
+  "engine_cover": {"plain": "A plastic cover that keeps the engine quiet and tidy. It only gets in the way.", "held": "Pulls straight up off rubber posts.", "place": "On top of the engine."},
+  "throttle_body": {"plain": "The flap that decides how much air the engine gets. Dirt around it makes the idle rough.", "held": "Four bolts, one plug, one gasket.", "place": "Where the big air hose meets the intake.", "words": ["throttle", "idle"], "codes": ["P0121", "P0122", "P0123", "P0506", "P0507", "P2135"], "specs": [{"what": "Throttle body bolts", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "intake_manifold": {"plain": "Splits the air between the cylinders.", "held": "Bolts around the edge, tightened from the middle out.", "words": ["plenum", "intake"], "specs": [{"what": "Intake manifold bolts", "value": "18 ft-lb", "source": "demo_service_notes.md"}]},
+  "maf_sensor": {"plain": "Measures the air going into the engine. When it's dirty, the engine runs lean and gas mileage drops.", "held": "Two small screws.", "place": "In the air box, before the big hose.", "words": ["mass air flow", "air flow sensor"], "codes": ["P0100", "P0101", "P0102", "P0103", "P0171", "P0174"]},
+  "air_filter": {"plain": "Keeps dirt out of the engine.", "held": "Sits inside the air box, under clips.", "words": ["engine air filter"]},
+  "air_filter_box": {"plain": "Holds the air filter.", "held": "Clips on the lid and bolts at the base.", "words": ["air box"]},
+  "air_intake_hose": {"plain": "The rubber hose from the air box to the throttle. A split here makes the engine run lean.", "held": "A screw clamp at each end.", "words": ["intake hose"], "codes": ["P0171", "P0174"]},
+  "coil_1": {"name": "Ignition coil 1", "plain": "Makes the spark for cylinder 1. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0301", "P0351", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_1": {"plain": "Lights the fuel in cylinder 1. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0301", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_1": {"name": "Fuel injector 1", "plain": "Sprays fuel into cylinder 1.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0201", "P0301"]},
+  "coil_2": {"name": "Ignition coil 2", "plain": "Makes the spark for cylinder 2. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0302", "P0352", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_2": {"plain": "Lights the fuel in cylinder 2. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0302", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_2": {"name": "Fuel injector 2", "plain": "Sprays fuel into cylinder 2.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0202", "P0302"]},
+  "coil_3": {"name": "Ignition coil 3", "plain": "Makes the spark for cylinder 3. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0303", "P0353", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_3": {"plain": "Lights the fuel in cylinder 3. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0303", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_3": {"name": "Fuel injector 3", "plain": "Sprays fuel into cylinder 3.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0203", "P0303"]},
+  "coil_4": {"name": "Ignition coil 4", "plain": "Makes the spark for cylinder 4. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0304", "P0354", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_4": {"plain": "Lights the fuel in cylinder 4. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0304", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_4": {"name": "Fuel injector 4", "plain": "Sprays fuel into cylinder 4.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0204", "P0304"]},
+  "coil_5": {"name": "Ignition coil 5", "plain": "Makes the spark for cylinder 5. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0305", "P0355", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_5": {"plain": "Lights the fuel in cylinder 5. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0305", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_5": {"name": "Fuel injector 5", "plain": "Sprays fuel into cylinder 5.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0205", "P0305"]},
+  "coil_6": {"name": "Ignition coil 6", "plain": "Makes the spark for cylinder 6. When it fails, the engine shakes and the check engine light may flash.", "held": "One bolt and one plug. Pulls straight up.", "words": ["ignition coil", "coil pack", "misfire"], "codes": ["P0306", "P0356", "P0300"], "specs": [{"what": "Ignition coil bolt", "value": "89 in-lb", "source": "demo_service_notes.md"}]},
+  "spark_plug_6": {"plain": "Lights the fuel in cylinder 6. It wears out and is cheap to change.", "held": "Screws into the head, down the hole under the coil.", "words": ["plug", "tune up", "misfire"], "codes": ["P0306", "P0300"], "specs": [{"what": "Spark plug", "value": "13 ft-lb", "source": "demo_service_notes.md"}]},
+  "injector_6": {"name": "Fuel injector 6", "plain": "Sprays fuel into cylinder 6.", "held": "Held down by the fuel rail.", "words": ["injector"], "codes": ["P0206", "P0306"]},
+  "valve_cover_l": {"plain": "Keeps oil in at the top of the engine. The gasket under it is a common oil leak.", "held": "Small bolts around the edge.", "words": ["rocker cover", "oil leak"], "specs": [{"what": "Valve cover bolts", "value": "80 in-lb", "source": "demo_service_notes.md"}]},
+  "valve_cover_r": {"plain": "Keeps oil in at the top of the engine. The gasket under it is a common oil leak.", "held": "Small bolts around the edge.", "words": ["rocker cover", "oil leak"], "specs": [{"what": "Valve cover bolts", "value": "80 in-lb", "source": "demo_service_notes.md"}]},
+  "oil_cap": {"plain": "Where new oil goes in.", "held": "Turns off by hand.", "words": ["oil fill"]},
+  "dipstick": {"plain": "Shows how much oil is in the engine.", "held": "Pulls out.", "words": ["oil level"]},
+  "pcv_valve": {"layer": "top", "plain": "Lets blow-by gas out of the engine so pressure can't push oil past the seals.", "held": "Screws or pushes into the valve cover.", "codes": ["P0171", "P0174"]},
+  "camshaft_sensor_l": {"plain": "Tells the computer where the camshaft is.", "held": "One bolt.", "words": ["cam sensor"], "codes": ["P0340", "P0341", "P0345"]},
+  "camshaft_sensor_r": {"plain": "Tells the computer where the camshaft is.", "held": "One bolt.", "words": ["cam sensor"], "codes": ["P0340", "P0341", "P0345"]},
+  "battery": {"plain": "Starts the engine and steadies the electrical system. A weak one sets strange codes.", "held": "A clamp across the top, a terminal nut on each post.", "place": "Front corner of the engine bay.", "words": ["dead battery", "12 volt"], "codes": ["P0560", "P0562", "P0563"], "specs": [{"what": "Battery terminal nuts", "value": "48 in-lb", "source": "demo_service_notes.md"}]},
+  "alternator": {"layer": "elec", "plain": "Charges the battery while the engine runs.", "held": "Two or three long bolts and the belt.", "words": ["charging", "generator"], "codes": ["P0562", "P0620"]},
+  "oil_filter": {"plain": "Cleans the oil. It's changed with every oil change.", "held": "Spins on by hand.", "words": ["oil change"], "specs": [{"what": "Oil filter", "value": "Hand tight, then 3/4 turn", "source": "demo_service_notes.md"}]},
+  "oil_drain_plug": {"plain": "The bolt that lets the old oil out.", "held": "Bottom of the oil pan.", "words": ["oil change", "drain bolt"], "specs": [{"what": "Oil drain plug", "value": "30 ft-lb", "source": "demo_service_notes.md"}]},
+  "oil_pan": {"plain": "Holds the engine oil.", "held": "Many small bolts and a bead of sealer.", "words": ["sump"]},
+  "knock_sensor": {"layer": "deep", "plain": "Listens for knocking so the computer can protect the engine.", "held": "One bolt, under the intake.", "codes": ["P0325", "P0327", "P0328", "P0330"]},
+  "crankshaft_sensor": {"plain": "Tells the computer how fast the engine turns. When it dies, the engine may not start.", "held": "One bolt, near the crank pulley.", "words": ["crank sensor", "no start"], "codes": ["P0335", "P0336"]},
+  "thermostat": {"plain": "Opens when the engine is warm to let coolant through the radiator.", "held": "Two or three bolts on its housing.", "words": ["overheating", "runs cold"], "codes": ["P0125", "P0128"]},
+  "coolant_temp_sensor": {"plain": "Tells the computer how hot the engine is.", "held": "Screws in near the thermostat.", "words": ["ect sensor", "temperature sensor"], "codes": ["P0115", "P0116", "P0117", "P0118", "P0125"]},
+  "water_pump": {"plain": "Pushes coolant around the engine. A drip or a grinding noise means it's wearing out.", "held": "Bolts on behind the belt.", "words": ["coolant leak"]},
+  "radiator": {"plain": "Cools the engine's coolant with outside air.", "held": "Rubber mounts at the bottom, brackets at the top.", "words": ["coolant leak", "overheating"]},
+  "coolant_reservoir": {"plain": "The see-through tank where you check the coolant level.", "held": "Clips or two bolts.", "words": ["overflow tank", "antifreeze"]},
+  "cooling_fan": {"plain": "Pulls air through the radiator when you're stopped.", "held": "Four nuts.", "words": ["fan clutch", "overheating"], "codes": ["P0480"]},
+  "drive_belt": {"plain": "One long belt that turns the alternator, water pump and A/C.", "held": "Held tight by the tensioner.", "words": ["serpentine belt", "squeal", "fan belt"]},
+  "belt_tensioner": {"plain": "A spring arm that keeps the belt tight.", "held": "One big bolt.", "words": ["squeal"], "layer": "deep"},
+  "starter": {"layer": "elec", "plain": "Turns the engine over when you turn the key.", "held": "Two big bolts, down low.", "words": ["no start", "click"], "codes": ["P0615"]},
+  "fuse_box": {"plain": "Fuses and relays for the engine bay.", "held": "Lid clips.", "words": ["fuses", "relays"]},
+  "engine_computer": {"plain": "Runs the engine and stores the trouble codes.", "held": "Three or four small bolts.", "words": ["ecu", "ecm", "pcm"], "codes": ["P0601", "P0606"]},
+  "abs_unit": {"plain": "Pumps the brakes for you when a wheel locks up.", "held": "Rubber mounts and brake lines.", "words": ["abs pump"], "codes": ["C1*"]},
+  "brake_pads_front_l": {"plain": "The part that wears when you brake. Squealing means they're getting thin. Grinding means they're gone.", "held": "Sit in the caliper bracket. One pin bolt out lets the caliper swing up.", "words": ["brakes", "squeal", "grinding", "pads"], "specs": [{"what": "Caliper pin bolts", "value": "25 ft-lb", "source": "demo_service_notes.md"}]},
+  "brake_rotor_front_l": {"plain": "The disc the pads squeeze. A warped one shakes the wheel when you brake.", "held": "Slides over the wheel studs behind the caliper.", "words": ["disc", "warped", "shake"]},
+  "brake_caliper_front_l": {"plain": "Squeezes the pads onto the rotor.", "held": "Two bracket bolts at the back.", "words": ["caliper"], "specs": [{"what": "Caliper bracket bolts", "value": "90 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_hub_front_l": {"plain": "Holds the wheel and its bearing. A growl that changes with speed is usually this.", "held": "Four bolts from behind.", "words": ["wheel bearing", "hum", "growl"], "codes": ["C0035", "C0040"]},
+  "brake_pads_rear_l": {"plain": "The part that wears when you brake. Squealing means they're getting thin. Grinding means they're gone.", "held": "Sit in the caliper bracket. One pin bolt out lets the caliper swing up.", "words": ["brakes", "squeal", "grinding", "pads"], "specs": [{"what": "Caliper pin bolts", "value": "25 ft-lb", "source": "demo_service_notes.md"}]},
+  "brake_rotor_rear_l": {"plain": "The disc the pads squeeze. A warped one shakes the wheel when you brake.", "held": "Slides over the wheel studs behind the caliper.", "words": ["disc", "warped", "shake"]},
+  "brake_caliper_rear_l": {"plain": "Squeezes the pads onto the rotor.", "held": "Two bracket bolts at the back.", "words": ["caliper"], "specs": [{"what": "Caliper bracket bolts", "value": "90 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_hub_rear_l": {"plain": "Holds the wheel and its bearing. A growl that changes with speed is usually this.", "held": "Four bolts from behind.", "words": ["wheel bearing", "hum", "growl"], "codes": ["C0045", "C0050"]},
+  "brake_pads_front_r": {"plain": "The part that wears when you brake. Squealing means they're getting thin. Grinding means they're gone.", "held": "Sit in the caliper bracket. One pin bolt out lets the caliper swing up.", "words": ["brakes", "squeal", "grinding", "pads"], "specs": [{"what": "Caliper pin bolts", "value": "25 ft-lb", "source": "demo_service_notes.md"}]},
+  "brake_rotor_front_r": {"plain": "The disc the pads squeeze. A warped one shakes the wheel when you brake.", "held": "Slides over the wheel studs behind the caliper.", "words": ["disc", "warped", "shake"]},
+  "brake_caliper_front_r": {"plain": "Squeezes the pads onto the rotor.", "held": "Two bracket bolts at the back.", "words": ["caliper"], "specs": [{"what": "Caliper bracket bolts", "value": "90 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_hub_front_r": {"plain": "Holds the wheel and its bearing. A growl that changes with speed is usually this.", "held": "Four bolts from behind.", "words": ["wheel bearing", "hum", "growl"], "codes": ["C0035", "C0040"]},
+  "brake_pads_rear_r": {"plain": "The part that wears when you brake. Squealing means they're getting thin. Grinding means they're gone.", "held": "Sit in the caliper bracket. One pin bolt out lets the caliper swing up.", "words": ["brakes", "squeal", "grinding", "pads"], "specs": [{"what": "Caliper pin bolts", "value": "25 ft-lb", "source": "demo_service_notes.md"}]},
+  "brake_rotor_rear_r": {"plain": "The disc the pads squeeze. A warped one shakes the wheel when you brake.", "held": "Slides over the wheel studs behind the caliper.", "words": ["disc", "warped", "shake"]},
+  "brake_caliper_rear_r": {"plain": "Squeezes the pads onto the rotor.", "held": "Two bracket bolts at the back.", "words": ["caliper"], "specs": [{"what": "Caliper bracket bolts", "value": "90 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_hub_rear_r": {"plain": "Holds the wheel and its bearing. A growl that changes with speed is usually this.", "held": "Four bolts from behind.", "words": ["wheel bearing", "hum", "growl"], "codes": ["C0045", "C0050"]},
+  "wheel_fl": {"plain": "Tire and wheel.", "held": "Lug nuts, tightened in a star pattern.", "words": ["tire", "lug nuts"], "specs": [{"what": "Lug nuts", "value": "85 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_fr": {"plain": "Tire and wheel.", "held": "Lug nuts, tightened in a star pattern.", "words": ["tire", "lug nuts"], "specs": [{"what": "Lug nuts", "value": "85 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_rl": {"plain": "Tire and wheel.", "held": "Lug nuts, tightened in a star pattern.", "words": ["tire", "lug nuts"], "specs": [{"what": "Lug nuts", "value": "85 ft-lb", "source": "demo_service_notes.md"}]},
+  "wheel_rr": {"plain": "Tire and wheel.", "held": "Lug nuts, tightened in a star pattern.", "words": ["tire", "lug nuts"], "specs": [{"what": "Lug nuts", "value": "85 ft-lb", "source": "demo_service_notes.md"}]},
+  "brake_master_cylinder": {"plain": "Turns your foot on the pedal into brake pressure. The brake fluid goes in on top.", "held": "Two nuts on the brake booster.", "words": ["brake fluid", "soft pedal"]},
+  "front_coilover_l": {"plain": "Spring and shock in one. Leaking oil or a clunk means it's worn.", "held": "Three nuts on top, one bolt at the bottom.", "words": ["strut", "shock", "clunk"]},
+  "front_coilover_r": {"plain": "Spring and shock in one. Leaking oil or a clunk means it's worn.", "held": "Three nuts on top, one bolt at the bottom.", "words": ["strut", "shock", "clunk"]},
+  "ball_joints_l": {"plain": "The pivots that let the front wheels steer. Loose ones clunk and are not safe.", "held": "Pressed or bolted into the control arm.", "words": ["clunk", "loose steering"]},
+  "ball_joints_r": {"plain": "The pivots that let the front wheels steer. Loose ones clunk and are not safe.", "held": "Pressed or bolted into the control arm.", "words": ["clunk", "loose steering"]},
+  "tie_rod_l": {"plain": "Connects the steering to the wheel. Loose ones make it wander.", "held": "One castle nut and a cotter pin.", "words": ["wander", "alignment"]},
+  "tie_rod_r": {"plain": "Connects the steering to the wheel. Loose ones make it wander.", "held": "One castle nut and a cotter pin.", "words": ["wander", "alignment"]},
+  "sway_bar": {"plain": "Keeps the truck level in turns.", "held": "Two bushings and two links.", "words": ["stabilizer bar", "clunk over bumps"]},
+  "catalytic_converter": {"plain": "Cleans the exhaust. A misfire that isn't fixed can ruin it.", "held": "Bolted flanges at both ends.", "words": ["cat"], "codes": ["P0420", "P0421", "P0430"]},
+  "o2_sensor_front_l": {"plain": "Tells the computer if the engine is running rich or lean.", "held": "Screws into the exhaust. Best loosened a little warm.", "words": ["oxygen sensor", "air fuel sensor"], "codes": ["P0130", "P0131", "P0133", "P0135", "P0150", "P0171", "P0174"], "specs": [{"what": "Oxygen sensor", "value": "33 ft-lb", "source": "demo_service_notes.md"}]},
+  "o2_sensor_front_r": {"plain": "Tells the computer if the engine is running rich or lean.", "held": "Screws into the exhaust. Best loosened a little warm.", "words": ["oxygen sensor", "air fuel sensor"], "codes": ["P0130", "P0131", "P0133", "P0135", "P0150", "P0171", "P0174"], "specs": [{"what": "Oxygen sensor", "value": "33 ft-lb", "source": "demo_service_notes.md"}]},
+  "o2_sensor_rear": {"plain": "Checks that the catalytic converter is doing its job.", "held": "Screws into the exhaust behind the converter.", "words": ["oxygen sensor"], "codes": ["P0136", "P0137", "P0138", "P0141", "P0420"], "specs": [{"what": "Oxygen sensor", "value": "33 ft-lb", "source": "demo_service_notes.md"}]},
+  "fuel_pump": {"plain": "Pushes gas from the tank to the engine. No hum when you turn the key on can mean it's dead.", "held": "Inside the tank, under a lock ring.", "words": ["no start", "fuel pressure"], "codes": ["P0087", "P0230", "P0231"]},
+  "transmission": {"plain": "Changes the gears.", "held": "Bolted to the back of the engine.", "words": ["shifting", "gearbox", "slipping"], "codes": ["P07*", "P0700"]},
+  "rear_axle": {"plain": "Turns the driveshaft's spin into wheel spin.", "held": "Hangs on the leaf springs.", "words": ["differential", "whine"]},
+  "obd_port": {"name": "OBD-II port", "plain": "Where the scanner plugs in. It's a 16-pin plug, shaped like a wide D.", "held": "Fixed under the dash.", "place": "Under the dash, by your knees on the driver's side.", "words": ["scanner", "plug", "diagnostic"]},
+  "cabin_air_filter": {"plain": "Cleans the air you breathe from the vents.", "held": "Behind the glove box.", "words": ["ac filter", "musty smell"], "layer": "cabin"},
+  "cabin_fuse_box": {"plain": "Fuses for the inside of the truck.", "held": "Behind a cover under the dash.", "words": ["fuses"], "layer": "cabin"},
+  "hood": {"plain": "Lifts from the front and swings on hinges at the back.", "held": "Four hinge bolts."},
+  "tow_hooks": {"layer": "body"},
+  "side_steps": {"layer": "body"},
+  "skid_plate": {"layer": "rear"},
+  "washer_reservoir": {"layer": "body"},
+  "floor": {"layer": "cabin"},
+  "fuel_door": {"layer": "body"},
+  "high_brake_light": {"layer": "body"}
+ },
+ "jobs": [
+  {
+   "id": "purge-valve",
+   "title": "Replace the purge valve",
+   "main": "purge_valve",
+   "parts": [
+    "purge_valve",
+    "purge_hose",
+    "engine_cover"
+   ],
+   "codes": [
+    "P0441",
+    "P0443",
+    "P0496"
+   ],
+   "words": [
+    "purge valve",
+    "evap",
+    "gas smell",
+    "rough start after filling up"
+   ],
+   "intro": "The usual fix for P0441. About 20 minutes with hand tools.",
+   "tools": [
+    {
+     "name": "Socket",
+     "size": "10 mm"
+    },
+    {
+     "name": "Pliers"
+    },
+    {
+     "name": "Flashlight"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Get to it",
+     "items": [
+      "Engine off and cool, key out.",
+      "Pull the plastic engine cover straight up and set it aside.",
+      "Find the purge valve on the driver's side of the intake."
+     ]
+    },
+    {
+     "title": "Test the old one first",
+     "items": [
+      "Unplug the valve and pull off the hose that comes from the canister.",
+      "Start the engine and put a finger over the open port. With the plug off there should be no suction.",
+      "Suction means the valve is stuck open. Replace it.",
+      "No suction: check the hoses for cracks before you buy a part."
+     ]
+    },
+    {
+     "title": "Take it off",
+     "items": [
+      "Engine off again.",
+      "Squeeze the clamp on the other hose and work the hose off.",
+      "Take out the one bolt and lift the valve off."
+     ]
+    },
+    {
+     "title": "Put the new one on",
+     "items": [
+      "Set the new valve in the same way around.",
+      "Start the bolt by hand, then tighten it: 71 in-lb.",
+      "Push both hoses on all the way and slide the clamps back.",
+      "Plug it in until it clicks. Press the engine cover back on."
+     ]
+    }
+   ],
+   "watch": [
+    "The bolt goes into plastic. It's inch-pounds, not foot-pounds.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Purge valve bolt",
+     "value": "71 in-lb",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": "Drive normally for a few days and scan again. The car tests this system by itself."
+  },
+  {
+   "id": "oil-change",
+   "title": "Change the oil and filter",
+   "main": "oil_filter",
+   "parts": [
+    "oil_filter",
+    "oil_drain_plug",
+    "oil_pan",
+    "oil_cap",
+    "dipstick"
+   ],
+   "codes": [],
+   "words": [
+    "oil change",
+    "oil filter",
+    "service"
+   ],
+   "intro": "The first job most people learn. About 40 minutes.",
+   "tools": [
+    {
+     "name": "Socket",
+     "size": "14 mm"
+    },
+    {
+     "name": "Oil filter wrench"
+    },
+    {
+     "name": "Drain pan"
+    },
+    {
+     "name": "Two jack stands"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Get ready",
+     "items": [
+      "Run the engine two minutes so the oil flows, then shut it off.",
+      "Park on level ground, lift the front and set it on jack stands. Never go under a truck held only by a jack."
+     ]
+    },
+    {
+     "title": "Drain it",
+     "items": [
+      "Put the pan under the drain plug and take the plug out.",
+      "Let it drain until it only drips.",
+      "Put the plug back with a new washer: 30 ft-lb."
+     ]
+    },
+    {
+     "title": "Change the filter",
+     "items": [
+      "Unscrew the old filter. Check that its rubber ring came off with it.",
+      "Wipe oil on the new ring and screw the filter on by hand until it touches, then 3/4 turn."
+     ]
+    },
+    {
+     "title": "Fill and check",
+     "items": [
+      "Lower the truck. Add 5.5 quarts of 5W-30.",
+      "Run the engine one minute, look for drips, then check the dipstick."
+     ]
+    }
+   ],
+   "watch": [
+    "Two rubber rings stacked on top of each other will dump the oil out. Look before you screw the filter on.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Oil drain plug",
+     "value": "30 ft-lb",
+     "source": "demo_service_notes.md"
+    },
+    {
+     "what": "Oil filter",
+     "value": "Hand tight, then 3/4 turn",
+     "source": "demo_service_notes.md"
+    },
+    {
+     "what": "Oil",
+     "value": "5.5 quarts, 5W-30",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": ""
+  },
+  {
+   "id": "front-pads",
+   "title": "Replace the front brake pads",
+   "main": "brake_pads_front_l",
+   "parts": [
+    "brake_pads_front_l",
+    "brake_pads_front_r",
+    "brake_caliper_front_l",
+    "brake_caliper_front_r",
+    "brake_rotor_front_l",
+    "brake_rotor_front_r",
+    "wheel_fl",
+    "wheel_fr"
+   ],
+   "codes": [],
+   "words": [
+    "brakes",
+    "squeal",
+    "grinding",
+    "brake pads"
+   ],
+   "intro": "Do both sides, one at a time, so you can look at the other side if you get lost.",
+   "tools": [
+    {
+     "name": "Socket",
+     "size": "14 mm"
+    },
+    {
+     "name": "Lug wrench",
+     "size": "21 mm"
+    },
+    {
+     "name": "C-clamp"
+    },
+    {
+     "name": "Two jack stands"
+    },
+    {
+     "name": "Torque wrench"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Get the wheel off",
+     "items": [
+      "Loosen the lug nuts a little while the wheel is on the ground.",
+      "Lift the front and set it on jack stands. Take the wheel off."
+     ]
+    },
+    {
+     "title": "Swap the pads",
+     "items": [
+      "Take out the lower caliper pin bolt and swing the caliper up. Never let it hang by its hose.",
+      "Slide the old pads out.",
+      "Push the piston back slowly with a C-clamp.",
+      "Slide the new pads in and swing the caliper down.",
+      "Pin bolt: 25 ft-lb."
+     ]
+    },
+    {
+     "title": "Finish",
+     "items": [
+      "Wheel on, lug nuts snug, truck down, then 85 ft-lb in a star pattern.",
+      "Pump the brake pedal until it's hard BEFORE you drive."
+     ]
+    }
+   ],
+   "watch": [
+    "The first push on the pedal goes to the floor. Pump it before you move the truck.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Caliper pin bolts",
+     "value": "25 ft-lb",
+     "source": "demo_service_notes.md"
+    },
+    {
+     "what": "Caliper bracket bolts",
+     "value": "90 ft-lb",
+     "source": "demo_service_notes.md"
+    },
+    {
+     "what": "Lug nuts",
+     "value": "85 ft-lb",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": "Make ten easy stops from 30 mph to seat the new pads."
+  },
+  {
+   "id": "coil-swap",
+   "title": "Find and replace a bad ignition coil",
+   "main": "coil_1",
+   "parts": [
+    "coil_1",
+    "coil_2",
+    "coil_3",
+    "coil_4",
+    "coil_5",
+    "coil_6",
+    "engine_cover"
+   ],
+   "codes": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305",
+    "P0306",
+    "P0351",
+    "P0352",
+    "P0353",
+    "P0354",
+    "P0355",
+    "P0356"
+   ],
+   "words": [
+    "misfire",
+    "shaking",
+    "rough idle",
+    "coil"
+   ],
+   "intro": "Swap two coils. If the misfire moves with the coil, the coil is bad.",
+   "tools": [
+    {
+     "name": "Socket",
+     "size": "10 mm"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Swap test",
+     "items": [
+      "Engine off and cool. Pull the engine cover up.",
+      "The last digit of the code is the cylinder: P0303 is cylinder 3.",
+      "Unplug that coil, take out its bolt and pull it straight up.",
+      "Swap it with the coil next to it and run the engine.",
+      "Scan again. If the code moved to the other cylinder, replace the coil."
+     ]
+    },
+    {
+     "title": "New coil in",
+     "items": [
+      "Push the new coil straight down onto the spark plug.",
+      "Bolt: 89 in-lb. Plug it in until it clicks."
+     ]
+    }
+   ],
+   "watch": [
+    "A FLASHING check engine light means the misfire is ruining the catalytic converter. Stop when it's safe.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Ignition coil bolt",
+     "value": "89 in-lb",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": ""
+  },
+  {
+   "id": "spark-plugs",
+   "title": "Replace the spark plugs",
+   "main": "spark_plug_1",
+   "parts": [
+    "spark_plug_1",
+    "spark_plug_2",
+    "spark_plug_3",
+    "spark_plug_4",
+    "spark_plug_5",
+    "spark_plug_6",
+    "coil_1",
+    "coil_2",
+    "coil_3",
+    "coil_4",
+    "coil_5",
+    "coil_6"
+   ],
+   "codes": [],
+   "words": [
+    "spark plugs",
+    "tune up",
+    "misfire"
+   ],
+   "intro": "One at a time, so nothing gets mixed up.",
+   "tools": [
+    {
+     "name": "Spark plug socket",
+     "size": "5/8 in"
+    },
+    {
+     "name": "Long extension",
+     "size": "6 in"
+    },
+    {
+     "name": "Socket",
+     "size": "10 mm"
+    },
+    {
+     "name": "Torque wrench"
+    }
+   ],
+   "steps": [
+    {
+     "title": "One cylinder at a time",
+     "items": [
+      "Engine stone cold. Unplug the coil, take out its bolt and pull it up.",
+      "Blow dirt out of the hole.",
+      "Unscrew the old plug.",
+      "Start the new plug by hand. It should turn easily for several turns.",
+      "Tighten: 13 ft-lb. Put the coil back."
+     ]
+    }
+   ],
+   "watch": [
+    "If a plug doesn't start by hand, stop and start over. Crossed threads ruin the head.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Spark plug",
+     "value": "13 ft-lb",
+     "source": "demo_service_notes.md"
+    },
+    {
+     "what": "Ignition coil bolt",
+     "value": "89 in-lb",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": ""
+  },
+  {
+   "id": "battery",
+   "title": "Replace the battery",
+   "main": "battery",
+   "parts": [
+    "battery",
+    "battery_cables",
+    "battery_tray"
+   ],
+   "codes": [
+    "P0562"
+   ],
+   "words": [
+    "dead battery",
+    "no start",
+    "slow crank"
+   ],
+   "intro": "Ten minutes. The order of the cables is what matters.",
+   "tools": [
+    {
+     "name": "Wrench",
+     "size": "10 mm"
+    },
+    {
+     "name": "Wire brush"
+    }
+   ],
+   "steps": [
+    {
+     "title": "Old one out",
+     "items": [
+      "Everything off, key out.",
+      "Take the NEGATIVE (-) cable off first, then the positive (+).",
+      "Undo the clamp and lift the battery straight up. It's heavy."
+     ]
+    },
+    {
+     "title": "New one in",
+     "items": [
+      "Brush the cable ends until they shine.",
+      "Set the battery in and tighten the clamp.",
+      "Put the POSITIVE (+) cable on first, then the negative (-). Nuts: 48 in-lb."
+     ]
+    }
+   ],
+   "watch": [
+    "Don't let a wrench touch the positive post and metal at the same time.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [
+    {
+     "what": "Battery terminal nuts",
+     "value": "48 in-lb",
+     "source": "demo_service_notes.md"
+    }
+   ],
+   "after": "The smog self-tests start over after this. They finish by themselves in a week or so of normal driving."
+  },
+  {
+   "id": "air-filter",
+   "title": "Replace the engine air filter",
+   "main": "air_filter",
+   "parts": [
+    "air_filter",
+    "air_filter_box",
+    "maf_sensor"
+   ],
+   "codes": [
+    "P0101",
+    "P0171",
+    "P0174"
+   ],
+   "words": [
+    "air filter",
+    "gas mileage"
+   ],
+   "intro": "Two minutes, no tools.",
+   "tools": [],
+   "steps": [
+    {
+     "title": "Swap it",
+     "items": [
+      "Open the clips on the air box and lift the lid. Mind the sensor plug.",
+      "Take the old filter out and wipe the box clean.",
+      "Set the new one in flat, close the lid and snap every clip."
+     ]
+    }
+   ],
+   "watch": [
+    "Don't touch the sensor's tiny wires.",
+    "Every number here is made up for the demo. Never use one on a real car."
+   ],
+   "specs": [],
+   "after": ""
+  }
+ ]
+}

@@ -1,3 +1,0 @@
-# Only for a real adapter. The demo needs none of these.
-pyserial>=3.5   # USB adapters and classic Bluetooth adapters paired as a serial port
-bleak>=0.22     # Bluetooth Low Energy adapters

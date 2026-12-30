@@ -1,59 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <title>Spark Auto</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080b'/%3E%3Cpath d='M6 20l3-8h14l3 8v4H6z' fill='none' stroke='%2335c8ff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='24' r='2.5' fill='%2335c8ff'/%3E%3Ccircle cx='21' cy='24' r='2.5' fill='%2335c8ff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
-  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Auto">
+<title>Spark Auto</title>
+<link rel="manifest" href="/static/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="bar">
-    <div class="brand"><span class="mark" aria-hidden="true"></span><span id="vehicle-name">Spark Auto</span><span id="demo-flag" class="flag" hidden>Demo</span></div>
-    <div class="tools" role="toolbar" aria-label="View">
-      <label class="slider">Explode <input id="explode" type="range" min="0" max="100" value="0" aria-label="Exploded view amount" /></label>
-      <button id="xray" class="toggle" aria-pressed="false">X-ray</button>
-      <button id="hood" class="toggle" aria-pressed="false">Hood</button>
-      <button id="reset">Reset view</button>
-    </div>
-  </header>
-
-  <main class="layout">
-    <aside class="panel parts" id="parts-panel" aria-label="Parts">
-      <input id="search" type="search" placeholder="Search parts" aria-label="Search parts" autocomplete="off" />
-      <div id="parts-list" class="scroll"></div>
-    </aside>
-
-    <section class="stage">
-      <canvas id="view" aria-label="3D view of the vehicle"></canvas>
-      <div id="load-note" class="note">Loading the vehicle…</div>
-    </section>
-
-    <aside class="panel side" aria-label="Details">
-      <nav class="tabs" role="tablist">
-        <button role="tab" data-tab="parts" class="only-small" aria-selected="false">Parts</button>
-        <button role="tab" data-tab="part" aria-selected="true">Part</button>
-        <button role="tab" data-tab="scan" aria-selected="false">Scan</button>
-        <button role="tab" data-tab="chat" aria-selected="false">Repair chat</button>
-      </nav>
-      <div id="tab-parts" class="tab parts-tab" hidden></div>
-      <div id="tab-part" class="tab scroll"><p class="hint">Tap a part on the vehicle or pick one from the list.</p></div>
-      <div id="tab-scan" class="tab scroll" hidden>
-        <button id="scan-go" class="primary">Scan for trouble codes</button>
-        <div id="scan-out"><p class="hint">Reads stored, pending and permanent codes. It never clears codes or changes anything on the vehicle.</p></div>
-      </div>
-      <div id="tab-chat" class="tab chat" hidden>
-        <div id="chat-context" class="chips"></div>
-        <div id="chat-log" class="scroll" aria-live="polite"></div>
-        <form id="chat-form">
-          <textarea id="chat-input" rows="2" placeholder="Ask about a code, a part or a job" aria-label="Your question"></textarea>
-          <button class="primary" type="submit">Ask</button>
-        </form>
-      </div>
-    </aside>
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <div class="brand"><img src="/static/icons/icon-180.png" alt="" width="30" height="30"><span>Auto<small>Spark OS Lab</small></span></div>
+    <button data-page="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button data-page="scan"><svg viewBox="0 0 24 24"><path d="M4.500 18a9 9 0 1 1 15 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/></svg><span>Scan</span></button>
+    <button data-page="car"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>3D</span></button>
+    <button data-page="spark" class="sparktab"><svg viewBox="0 0 24 24"><path d="M12 2.500c.9 5.700 3.800 8.600 9.500 9.500-5.700.9-8.600 3.800-9.500 9.500-.9-5.700-3.800-8.600-9.500-9.500 5.700-.9 8.600-3.800 9.500-9.500z"/></svg><span>Ask Spark</span></button>
+    <button data-page="lookup"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up</span></button>
+    <button data-page="log"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1"/><circle cx="4.500" cy="12" r="1"/><circle cx="4.500" cy="18" r="1"/></svg><span>Log</span></button>
+    <button data-page="garage"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg><span>Garage</span></button>
+  </nav>
+  <main>
+    <section id="home" class="page on"></section>
+    <section id="scan" class="page"></section>
+    <section id="car" class="page"></section>
+    <section id="spark" class="page"></section>
+    <section id="lookup" class="page"></section>
+    <section id="log" class="page"></section>
+    <section id="garage" class="page"></section>
   </main>
-  <script type="module" src="app.js"></script>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
 </body>
 </html>

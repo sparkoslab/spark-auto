@@ -1,2 +1,3 @@
--r requirements.txt
 pytest>=8
+pypdf>=4
+# the browser tests also need: pip install playwright && playwright install chromium

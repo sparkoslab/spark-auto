@@ -1,100 +1,957 @@
 {
-  "about": "Short plain-English notes on common standard trouble codes, written for this project. Standard codes mean the same on every vehicle; codes whose second character is 1 or 3 are maker-specific and are not listed. Add your own entries in the same shape.",
-  "severity_scale": {"low": "Usually fine to drive. Fix when you can.", "medium": "Fix soon. Ignoring it can cause damage or poor running.", "high": "Can strand you or cause damage. Deal with it before driving far."},
-  "codes": {
-    "P0087": {"title": "Fuel rail pressure too low", "meaning": "The engine is not getting the fuel pressure it asks for.", "severity": "high", "check_first": ["Fuel level", "Fuel filter", "Fuel pump and its relay or fuse", "Fuel pressure with a gauge"]},
-    "P0100": {"title": "Mass air flow sensor: circuit problem", "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.", "severity": "medium", "check_first": ["Air filter, and that the intake tube is seated with no cracks", "Sensor connector", "Clean the sensor with mass air flow sensor cleaner"]},
-    "P0101": {"title": "Mass air flow sensor: reading out of its expected range", "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.", "severity": "medium", "check_first": ["Air filter, and that the intake tube is seated with no cracks", "Sensor connector", "Clean the sensor with mass air flow sensor cleaner"]},
-    "P0102": {"title": "Mass air flow sensor: signal too low", "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.", "severity": "medium", "check_first": ["Air filter, and that the intake tube is seated with no cracks", "Sensor connector", "Clean the sensor with mass air flow sensor cleaner"]},
-    "P0103": {"title": "Mass air flow sensor: signal too high", "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.", "severity": "medium", "check_first": ["Air filter, and that the intake tube is seated with no cracks", "Sensor connector", "Clean the sensor with mass air flow sensor cleaner"]},
-    "P0115": {"title": "Engine coolant temperature sensor: circuit problem", "meaning": "The coolant temperature signal is missing or outside its normal range.", "severity": "medium", "check_first": ["Coolant level, with the engine cold", "Sensor connector and wiring", "The sensor itself"]},
-    "P0117": {"title": "Engine coolant temperature sensor: signal too low", "meaning": "The coolant temperature signal is missing or outside its normal range.", "severity": "medium", "check_first": ["Coolant level, with the engine cold", "Sensor connector and wiring", "The sensor itself"]},
-    "P0118": {"title": "Engine coolant temperature sensor: signal too high", "meaning": "The coolant temperature signal is missing or outside its normal range.", "severity": "medium", "check_first": ["Coolant level, with the engine cold", "Sensor connector and wiring", "The sensor itself"]},
-    "P0121": {"title": "Throttle position sensor A: reading out of its expected range", "meaning": "The computer does not trust the throttle position signal.", "severity": "medium", "check_first": ["Connector at the throttle body", "Wiring for rubbing or corrosion", "Throttle body for heavy carbon"]},
-    "P0122": {"title": "Throttle position sensor A: signal too low", "meaning": "The computer does not trust the throttle position signal.", "severity": "medium", "check_first": ["Connector at the throttle body", "Wiring for rubbing or corrosion", "Throttle body for heavy carbon"]},
-    "P0123": {"title": "Throttle position sensor A: signal too high", "meaning": "The computer does not trust the throttle position signal.", "severity": "medium", "check_first": ["Connector at the throttle body", "Wiring for rubbing or corrosion", "Throttle body for heavy carbon"]},
-    "P0125": {"title": "Coolant too cold for normal fuel control", "meaning": "The engine is taking too long to warm up enough for normal fuel control.", "severity": "low", "check_first": ["Coolant level, with the engine cold", "Thermostat stuck open", "Coolant temperature sensor"]},
-    "P0128": {"title": "Thermostat: engine running cooler than it should", "meaning": "The engine is not reaching its normal temperature in the expected time. A thermostat stuck open is the usual cause.", "severity": "low", "check_first": ["Coolant level, with the engine cold", "Thermostat", "Coolant temperature sensor"]},
-    "P0130": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): circuit problem", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0131": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): voltage low", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself, after ruling out a fuel mixture problem"]},
-    "P0132": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): voltage high", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself, after ruling out a fuel mixture problem"]},
-    "P0133": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): slow to respond", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0134": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): no activity", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0135": {"title": "Oxygen sensor (upstream, bank 1 sensor 1): heater circuit problem", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.", "severity": "medium", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0136": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): circuit problem", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0137": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): voltage low", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself, after ruling out a fuel mixture problem"]},
-    "P0138": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): voltage high", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself, after ruling out a fuel mixture problem"]},
-    "P0139": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): slow to respond", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0140": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): no activity", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0141": {"title": "Oxygen sensor (downstream, bank 1 sensor 2): heater circuit problem", "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.", "severity": "low", "check_first": ["Sensor connector and wiring (keep it away from the hot exhaust)", "Exhaust leaks ahead of the sensor", "The sensor itself"]},
-    "P0171": {"title": "Fuel mixture too lean, bank 1", "meaning": "The engine is getting too much air or too little fuel.", "severity": "medium", "check_first": ["Cracked or loose vacuum and intake hoses", "Mass air flow sensor (dirty)", "Fuel pressure", "Exhaust leak ahead of the upstream oxygen sensor"]},
-    "P0172": {"title": "Fuel mixture too rich, bank 1", "meaning": "The engine is getting too much fuel or too little air.", "severity": "medium", "check_first": ["Air filter", "Leaking fuel injector", "Fuel pressure regulator", "Mass air flow sensor"]},
-    "P0174": {"title": "Fuel mixture too lean, bank 2", "meaning": "The engine is getting too much air or too little fuel on the second bank of cylinders.", "severity": "medium", "check_first": ["Cracked or loose vacuum and intake hoses", "Mass air flow sensor (dirty)", "Fuel pressure"]},
-    "P0200": {"title": "Fuel injector circuit problem", "meaning": "The computer sees an electrical fault in an injector circuit.", "severity": "medium", "check_first": ["Injector connectors", "Injector wiring", "Injector resistance"]},
-    "P0201": {"title": "Fuel injector circuit problem, cylinder 1", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 1.", "severity": "medium", "check_first": ["Connector on the cylinder 1 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0202": {"title": "Fuel injector circuit problem, cylinder 2", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 2.", "severity": "medium", "check_first": ["Connector on the cylinder 2 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0203": {"title": "Fuel injector circuit problem, cylinder 3", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 3.", "severity": "medium", "check_first": ["Connector on the cylinder 3 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0204": {"title": "Fuel injector circuit problem, cylinder 4", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 4.", "severity": "medium", "check_first": ["Connector on the cylinder 4 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0205": {"title": "Fuel injector circuit problem, cylinder 5", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 5.", "severity": "medium", "check_first": ["Connector on the cylinder 5 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0206": {"title": "Fuel injector circuit problem, cylinder 6", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 6.", "severity": "medium", "check_first": ["Connector on the cylinder 6 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0207": {"title": "Fuel injector circuit problem, cylinder 7", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 7.", "severity": "medium", "check_first": ["Connector on the cylinder 7 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0208": {"title": "Fuel injector circuit problem, cylinder 8", "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 8.", "severity": "medium", "check_first": ["Connector on the cylinder 8 injector", "Injector wiring", "Injector resistance compared with the others"]},
-    "P0230": {"title": "Fuel pump primary circuit problem", "meaning": "The circuit that switches the fuel pump on has an electrical fault.", "severity": "high", "check_first": ["Fuel pump fuse", "Fuel pump relay", "Wiring and connector at the pump"]},
-    "P0300": {"title": "Random or multiple cylinder misfire", "meaning": "More than one cylinder is misfiring. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Spark plugs", "Ignition coils", "Vacuum leaks", "Fuel pressure"]},
-    "P0301": {"title": "Cylinder 1 misfire", "meaning": "Cylinder 1 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 1 coil with a neighbor and see if the misfire moves", "Cylinder 1 spark plug", "Cylinder 1 injector", "Compression, if the easy checks pass"]},
-    "P0302": {"title": "Cylinder 2 misfire", "meaning": "Cylinder 2 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 2 coil with a neighbor and see if the misfire moves", "Cylinder 2 spark plug", "Cylinder 2 injector", "Compression, if the easy checks pass"]},
-    "P0303": {"title": "Cylinder 3 misfire", "meaning": "Cylinder 3 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 3 coil with a neighbor and see if the misfire moves", "Cylinder 3 spark plug", "Cylinder 3 injector", "Compression, if the easy checks pass"]},
-    "P0304": {"title": "Cylinder 4 misfire", "meaning": "Cylinder 4 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 4 coil with a neighbor and see if the misfire moves", "Cylinder 4 spark plug", "Cylinder 4 injector", "Compression, if the easy checks pass"]},
-    "P0305": {"title": "Cylinder 5 misfire", "meaning": "Cylinder 5 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 5 coil with a neighbor and see if the misfire moves", "Cylinder 5 spark plug", "Cylinder 5 injector", "Compression, if the easy checks pass"]},
-    "P0306": {"title": "Cylinder 6 misfire", "meaning": "Cylinder 6 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 6 coil with a neighbor and see if the misfire moves", "Cylinder 6 spark plug", "Cylinder 6 injector", "Compression, if the easy checks pass"]},
-    "P0307": {"title": "Cylinder 7 misfire", "meaning": "Cylinder 7 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 7 coil with a neighbor and see if the misfire moves", "Cylinder 7 spark plug", "Cylinder 7 injector", "Compression, if the easy checks pass"]},
-    "P0308": {"title": "Cylinder 8 misfire", "meaning": "Cylinder 8 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.", "severity": "high", "check_first": ["Swap the cylinder 8 coil with a neighbor and see if the misfire moves", "Cylinder 8 spark plug", "Cylinder 8 injector", "Compression, if the easy checks pass"]},
-    "P0325": {"title": "Knock sensor 1 circuit problem", "meaning": "The sensor that listens for engine knock has an electrical fault.", "severity": "medium", "check_first": ["Sensor connector", "Wiring", "The sensor"]},
-    "P0335": {"title": "Crankshaft position sensor A circuit problem", "meaning": "The computer is losing the crankshaft position signal. The engine may stall or not start.", "severity": "high", "check_first": ["Sensor connector", "Wiring near hot or moving parts", "The sensor"]},
-    "P0340": {"title": "Camshaft position sensor A circuit problem", "meaning": "The computer is losing the camshaft position signal. Starts may be long and the engine may run rough.", "severity": "medium", "check_first": ["Sensor connector", "Wiring", "The sensor"]},
-    "P0351": {"title": "Ignition coil A circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil A (usually cylinder 1).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0352": {"title": "Ignition coil B circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil B (usually cylinder 2).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0353": {"title": "Ignition coil C circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil C (usually cylinder 3).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0354": {"title": "Ignition coil D circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil D (usually cylinder 4).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0355": {"title": "Ignition coil E circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil E (usually cylinder 5).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0356": {"title": "Ignition coil F circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil F (usually cylinder 6).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0357": {"title": "Ignition coil G circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil G (usually cylinder 7).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0358": {"title": "Ignition coil H circuit problem", "meaning": "The computer sees an electrical fault in the circuit for ignition coil H (usually cylinder 8).", "severity": "high", "check_first": ["Coil connector", "Swap the coil with a neighbor and see if the code moves", "Coil wiring"]},
-    "P0401": {"title": "Exhaust gas recirculation flow too low", "meaning": "Less exhaust gas is being recirculated than the computer asked for.", "severity": "low", "check_first": ["EGR valve stuck or clogged with carbon", "EGR passages", "Vacuum or electrical supply to the valve"]},
-    "P0420": {"title": "Catalytic converter efficiency below threshold, bank 1", "meaning": "The downstream oxygen sensor says the catalytic converter is not cleaning the exhaust well enough.", "severity": "medium", "check_first": ["Exhaust leaks", "Any misfire or fuel mixture codes first (fix those before judging the converter)", "Downstream oxygen sensor", "The converter itself, last"]},
-    "P0430": {"title": "Catalytic converter efficiency below threshold, bank 2", "meaning": "The downstream oxygen sensor on the second bank says the catalytic converter is not cleaning the exhaust well enough.", "severity": "medium", "check_first": ["Exhaust leaks", "Any misfire or fuel mixture codes first", "Downstream oxygen sensor", "The converter itself, last"]},
-    "P0440": {"title": "EVAP system problem", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.", "severity": "low", "check_first": ["Fuel cap: tight, seal not cracked", "EVAP hoses", "Purge valve and vent valve"]},
-    "P0441": {"title": "EVAP purge flow incorrect", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same. Here the flow of vapor from the canister into the engine is not what the computer commanded.", "severity": "low", "check_first": ["Fuel cap: tight, seal not cracked", "Purge valve stuck open or shut", "Hoses between the purge valve, the intake and the canister"]},
-    "P0442": {"title": "EVAP small leak", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.", "severity": "low", "check_first": ["Fuel cap: tight, seal not cracked", "EVAP hoses for cracks", "Canister and vent valve", "A smoke test finds small leaks fastest"]},
-    "P0443": {"title": "EVAP purge valve circuit problem", "meaning": "The purge valve's electrical circuit has a fault.", "severity": "low", "check_first": ["Purge valve connector", "Wiring", "Purge valve resistance"]},
-    "P0444": {"title": "EVAP purge valve circuit open", "meaning": "The purge valve's circuit is open: a broken wire, an unplugged connector or a failed valve coil.", "severity": "low", "check_first": ["Purge valve connector", "Wiring", "Purge valve resistance"]},
-    "P0445": {"title": "EVAP purge valve circuit shorted", "meaning": "The purge valve's circuit is shorted.", "severity": "low", "check_first": ["Wiring for rubbed-through spots", "Purge valve resistance"]},
-    "P0446": {"title": "EVAP vent control circuit problem", "meaning": "The vent valve near the charcoal canister is not working electrically, or the vent is blocked.", "severity": "low", "check_first": ["Vent valve connector and wiring", "Vent hose and filter for dirt or blockage"]},
-    "P0455": {"title": "EVAP large leak", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.", "severity": "low", "check_first": ["Fuel cap: present, tight, seal not cracked", "Filler neck", "Disconnected EVAP hose"]},
-    "P0456": {"title": "EVAP very small leak", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.", "severity": "low", "check_first": ["Fuel cap: tight, seal not cracked", "A smoke test finds very small leaks fastest"]},
-    "P0457": {"title": "EVAP leak: fuel cap loose or off", "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.", "severity": "low", "check_first": ["Tighten the fuel cap until it clicks", "Fuel cap seal"]},
-    "P0461": {"title": "Fuel level sensor: reading out of its expected range", "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.", "severity": "low", "check_first": ["Connector at the fuel tank", "Wiring", "Fuel level sender"]},
-    "P0462": {"title": "Fuel level sensor: signal too low", "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.", "severity": "low", "check_first": ["Connector at the fuel tank", "Wiring", "Fuel level sender"]},
-    "P0463": {"title": "Fuel level sensor: signal too high", "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.", "severity": "low", "check_first": ["Connector at the fuel tank", "Wiring", "Fuel level sender"]},
-    "P0496": {"title": "EVAP flow when no purge was commanded", "meaning": "Vapor is flowing into the engine when the purge valve should be shut. A purge valve stuck open is the usual cause.", "severity": "low", "check_first": ["Purge valve stuck open", "Hard starts right after refueling point the same way"]},
-    "P0500": {"title": "Vehicle speed sensor problem", "meaning": "The computer is not getting a believable road speed signal.", "severity": "medium", "check_first": ["Sensor connector", "Wiring", "The sensor"]},
-    "P0505": {"title": "Idle control system problem", "meaning": "The engine is not holding the idle speed the computer asks for.", "severity": "low", "check_first": ["Vacuum leaks", "Throttle body for carbon", "Idle air control valve, if fitted"]},
-    "P0506": {"title": "Idle speed lower than expected", "meaning": "The engine idles slower than the computer asks for.", "severity": "low", "check_first": ["Throttle body for carbon", "Idle air control valve, if fitted"]},
-    "P0507": {"title": "Idle speed higher than expected", "meaning": "The engine idles faster than the computer asks for. Extra air getting in is the usual cause.", "severity": "low", "check_first": ["Vacuum leaks", "Throttle body for carbon or a sticking plate", "Intake tube seated properly"]},
-    "P0562": {"title": "System voltage low", "meaning": "The electrical system voltage is below normal while the engine runs.", "severity": "medium", "check_first": ["Battery terminals: clean and tight", "Battery condition", "Alternator output", "Drive belt"]},
-    "P0563": {"title": "System voltage high", "meaning": "The electrical system voltage is above normal. Overcharging can damage the battery and electronics.", "severity": "medium", "check_first": ["Alternator and its voltage regulator", "Battery terminals and ground connections"]},
-    "P0620": {"title": "Generator control circuit problem", "meaning": "The computer sees a fault in the circuit it uses to control the alternator.", "severity": "medium", "check_first": ["Alternator connector", "Wiring", "Alternator"]},
-    "P0621": {"title": "Generator lamp terminal circuit problem", "meaning": "The circuit for the alternator's charge warning lamp terminal has a fault.", "severity": "medium", "check_first": ["Alternator connector", "Wiring", "Alternator"]},
-    "P0622": {"title": "Generator field terminal circuit problem", "meaning": "The circuit for the alternator's field terminal has a fault.", "severity": "medium", "check_first": ["Alternator connector", "Wiring", "Alternator"]},
-    "P0700": {"title": "Transmission control system fault", "meaning": "The transmission computer has stored a fault and asked for the check engine light. Read the transmission codes for the detail.", "severity": "medium", "check_first": ["Other stored transmission codes", "Transmission fluid level and condition"]},
-    "P0715": {"title": "Transmission input speed sensor circuit problem", "meaning": "The transmission is not getting a good input (turbine) speed signal.", "severity": "medium", "check_first": ["Sensor connector", "Wiring", "Transmission fluid level and condition"]},
-    "P0720": {"title": "Transmission output speed sensor circuit problem", "meaning": "The transmission is not getting a good output speed signal.", "severity": "medium", "check_first": ["Sensor connector", "Wiring", "The sensor"]},
-    "P0730": {"title": "Incorrect gear ratio", "meaning": "The transmission's input and output speeds do not match the gear it should be in. It may be slipping.", "severity": "high", "check_first": ["Transmission fluid level and condition", "Other stored transmission codes"]},
-    "P0741": {"title": "Torque converter clutch not engaging", "meaning": "The torque converter clutch is not locking up when commanded.", "severity": "medium", "check_first": ["Transmission fluid level and condition", "Torque converter clutch solenoid and wiring"]},
-    "P2135": {"title": "Throttle position sensors A and B disagree", "meaning": "The two throttle position signals do not match. The engine may go into reduced power.", "severity": "high", "check_first": ["Connector at the throttle body", "Wiring", "Throttle body"]},
-    "P2187": {"title": "Fuel mixture too lean at idle, bank 1", "meaning": "At idle the engine is getting too much air or too little fuel.", "severity": "medium", "check_first": ["Vacuum leaks, which show most at idle", "PCV valve and hoses", "Mass air flow sensor (dirty)"]},
-    "U0100": {"title": "Lost communication with the engine computer", "meaning": "Other control units cannot hear the engine computer on the vehicle's data network.", "severity": "high", "check_first": ["Battery voltage and terminals", "Engine computer fuses and grounds", "Network wiring"]},
-    "U0101": {"title": "Lost communication with the transmission computer", "meaning": "Other control units cannot hear the transmission computer on the vehicle's data network.", "severity": "high", "check_first": ["Battery voltage and terminals", "Transmission computer fuses and grounds", "Network wiring"]},
-    "U0121": {"title": "Lost communication with the anti-lock brake computer", "meaning": "Other control units cannot hear the anti-lock brake computer on the vehicle's data network.", "severity": "medium", "check_first": ["Battery voltage and terminals", "Anti-lock brake fuses and grounds", "Network wiring"]}
+ "about": "Short plain-English notes on common standard trouble codes, written for this project. Standard codes mean the same on every car. Maker-specific codes (most codes whose second character is 1 or 3) are not listed. Add your own in the same shape.",
+ "severity_scale": {
+  "low": "Safe to drive. Fix it when you can.",
+  "medium": "Fix soon. Ignoring it can cause damage or poor running.",
+  "high": "Can strand you or cause damage. Fix it before you drive far."
+ },
+ "codes": {
+  "P0087": {
+   "title": "Fuel rail pressure too low",
+   "meaning": "The engine is not getting the fuel pressure it asks for.",
+   "severity": "high",
+   "check_first": [
+    "Fuel level",
+    "Fuel filter",
+    "Fuel pump and its relay or fuse",
+    "Fuel pressure with a gauge"
+   ]
+  },
+  "P0100": {
+   "title": "Mass air flow sensor: circuit problem",
+   "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.",
+   "severity": "medium",
+   "check_first": [
+    "Air filter, and that the intake tube is seated with no cracks",
+    "Sensor connector",
+    "Clean the sensor with mass air flow sensor cleaner"
+   ]
+  },
+  "P0101": {
+   "title": "Mass air flow sensor: reading out of its expected range",
+   "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.",
+   "severity": "medium",
+   "check_first": [
+    "Air filter, and that the intake tube is seated with no cracks",
+    "Sensor connector",
+    "Clean the sensor with mass air flow sensor cleaner"
+   ]
+  },
+  "P0102": {
+   "title": "Mass air flow sensor: signal too low",
+   "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.",
+   "severity": "medium",
+   "check_first": [
+    "Air filter, and that the intake tube is seated with no cracks",
+    "Sensor connector",
+    "Clean the sensor with mass air flow sensor cleaner"
+   ]
+  },
+  "P0103": {
+   "title": "Mass air flow sensor: signal too high",
+   "meaning": "The sensor that measures air entering the engine is giving a signal the computer does not trust.",
+   "severity": "medium",
+   "check_first": [
+    "Air filter, and that the intake tube is seated with no cracks",
+    "Sensor connector",
+    "Clean the sensor with mass air flow sensor cleaner"
+   ]
+  },
+  "P0115": {
+   "title": "Engine coolant temperature sensor: circuit problem",
+   "meaning": "The coolant temperature signal is missing or outside its normal range.",
+   "severity": "medium",
+   "check_first": [
+    "Coolant level, with the engine cold",
+    "Sensor connector and wiring",
+    "The sensor itself"
+   ]
+  },
+  "P0117": {
+   "title": "Engine coolant temperature sensor: signal too low",
+   "meaning": "The coolant temperature signal is missing or outside its normal range.",
+   "severity": "medium",
+   "check_first": [
+    "Coolant level, with the engine cold",
+    "Sensor connector and wiring",
+    "The sensor itself"
+   ]
+  },
+  "P0118": {
+   "title": "Engine coolant temperature sensor: signal too high",
+   "meaning": "The coolant temperature signal is missing or outside its normal range.",
+   "severity": "medium",
+   "check_first": [
+    "Coolant level, with the engine cold",
+    "Sensor connector and wiring",
+    "The sensor itself"
+   ]
+  },
+  "P0121": {
+   "title": "Throttle position sensor A: reading out of its expected range",
+   "meaning": "The computer does not trust the throttle position signal.",
+   "severity": "medium",
+   "check_first": [
+    "Connector at the throttle body",
+    "Wiring for rubbing or corrosion",
+    "Throttle body for heavy carbon"
+   ]
+  },
+  "P0122": {
+   "title": "Throttle position sensor A: signal too low",
+   "meaning": "The computer does not trust the throttle position signal.",
+   "severity": "medium",
+   "check_first": [
+    "Connector at the throttle body",
+    "Wiring for rubbing or corrosion",
+    "Throttle body for heavy carbon"
+   ]
+  },
+  "P0123": {
+   "title": "Throttle position sensor A: signal too high",
+   "meaning": "The computer does not trust the throttle position signal.",
+   "severity": "medium",
+   "check_first": [
+    "Connector at the throttle body",
+    "Wiring for rubbing or corrosion",
+    "Throttle body for heavy carbon"
+   ]
+  },
+  "P0125": {
+   "title": "Coolant too cold for normal fuel control",
+   "meaning": "The engine is taking too long to warm up enough for normal fuel control.",
+   "severity": "low",
+   "check_first": [
+    "Coolant level, with the engine cold",
+    "Thermostat stuck open",
+    "Coolant temperature sensor"
+   ]
+  },
+  "P0128": {
+   "title": "Thermostat: engine running cooler than it should",
+   "meaning": "The engine is not reaching its normal temperature in the expected time. A thermostat stuck open is the usual cause.",
+   "severity": "low",
+   "check_first": [
+    "Coolant level, with the engine cold",
+    "Thermostat",
+    "Coolant temperature sensor"
+   ]
+  },
+  "P0130": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): circuit problem",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0131": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): voltage low",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself, after ruling out a fuel mixture problem"
+   ]
+  },
+  "P0132": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): voltage high",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself, after ruling out a fuel mixture problem"
+   ]
+  },
+  "P0133": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): slow to respond",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0134": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): no activity",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0135": {
+   "title": "Oxygen sensor (upstream, bank 1 sensor 1): heater circuit problem",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The upstream sensor steers the fuel mixture.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0136": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): circuit problem",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0137": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): voltage low",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself, after ruling out a fuel mixture problem"
+   ]
+  },
+  "P0138": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): voltage high",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself, after ruling out a fuel mixture problem"
+   ]
+  },
+  "P0139": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): slow to respond",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0140": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): no activity",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0141": {
+   "title": "Oxygen sensor (downstream, bank 1 sensor 2): heater circuit problem",
+   "meaning": "An oxygen sensor in the exhaust is not giving the signal the computer expects. The downstream sensor mostly watches the catalytic converter.",
+   "severity": "low",
+   "check_first": [
+    "Sensor connector and wiring (keep it away from the hot exhaust)",
+    "Exhaust leaks ahead of the sensor",
+    "The sensor itself"
+   ]
+  },
+  "P0171": {
+   "title": "Fuel mixture too lean, bank 1",
+   "meaning": "The engine is getting too much air or too little fuel.",
+   "severity": "medium",
+   "check_first": [
+    "Cracked or loose vacuum and intake hoses",
+    "Mass air flow sensor (dirty)",
+    "Fuel pressure",
+    "Exhaust leak ahead of the upstream oxygen sensor"
+   ]
+  },
+  "P0172": {
+   "title": "Fuel mixture too rich, bank 1",
+   "meaning": "The engine is getting too much fuel or too little air.",
+   "severity": "medium",
+   "check_first": [
+    "Air filter",
+    "Leaking fuel injector",
+    "Fuel pressure regulator",
+    "Mass air flow sensor"
+   ]
+  },
+  "P0174": {
+   "title": "Fuel mixture too lean, bank 2",
+   "meaning": "The engine is getting too much air or too little fuel on the second bank of cylinders.",
+   "severity": "medium",
+   "check_first": [
+    "Cracked or loose vacuum and intake hoses",
+    "Mass air flow sensor (dirty)",
+    "Fuel pressure"
+   ]
+  },
+  "P0200": {
+   "title": "Fuel injector circuit problem",
+   "meaning": "The computer sees an electrical fault in an injector circuit.",
+   "severity": "medium",
+   "check_first": [
+    "Injector connectors",
+    "Injector wiring",
+    "Injector resistance"
+   ]
+  },
+  "P0201": {
+   "title": "Fuel injector circuit problem, cylinder 1",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 1.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 1 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0202": {
+   "title": "Fuel injector circuit problem, cylinder 2",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 2.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 2 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0203": {
+   "title": "Fuel injector circuit problem, cylinder 3",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 3.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 3 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0204": {
+   "title": "Fuel injector circuit problem, cylinder 4",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 4.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 4 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0205": {
+   "title": "Fuel injector circuit problem, cylinder 5",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 5.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 5 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0206": {
+   "title": "Fuel injector circuit problem, cylinder 6",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 6.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 6 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0207": {
+   "title": "Fuel injector circuit problem, cylinder 7",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 7.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 7 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0208": {
+   "title": "Fuel injector circuit problem, cylinder 8",
+   "meaning": "The computer sees an electrical fault in the injector circuit for cylinder 8.",
+   "severity": "medium",
+   "check_first": [
+    "Connector on the cylinder 8 injector",
+    "Injector wiring",
+    "Injector resistance compared with the others"
+   ]
+  },
+  "P0230": {
+   "title": "Fuel pump primary circuit problem",
+   "meaning": "The circuit that switches the fuel pump on has an electrical fault.",
+   "severity": "high",
+   "check_first": [
+    "Fuel pump fuse",
+    "Fuel pump relay",
+    "Wiring and connector at the pump"
+   ]
+  },
+  "P0300": {
+   "title": "Random or multiple cylinder misfire",
+   "meaning": "More than one cylinder is misfiring. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Spark plugs",
+    "Ignition coils",
+    "Vacuum leaks",
+    "Fuel pressure"
+   ]
+  },
+  "P0301": {
+   "title": "Cylinder 1 misfire",
+   "meaning": "Cylinder 1 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 1 coil with a neighbor and see if the misfire moves",
+    "Cylinder 1 spark plug",
+    "Cylinder 1 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0302": {
+   "title": "Cylinder 2 misfire",
+   "meaning": "Cylinder 2 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 2 coil with a neighbor and see if the misfire moves",
+    "Cylinder 2 spark plug",
+    "Cylinder 2 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0303": {
+   "title": "Cylinder 3 misfire",
+   "meaning": "Cylinder 3 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 3 coil with a neighbor and see if the misfire moves",
+    "Cylinder 3 spark plug",
+    "Cylinder 3 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0304": {
+   "title": "Cylinder 4 misfire",
+   "meaning": "Cylinder 4 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 4 coil with a neighbor and see if the misfire moves",
+    "Cylinder 4 spark plug",
+    "Cylinder 4 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0305": {
+   "title": "Cylinder 5 misfire",
+   "meaning": "Cylinder 5 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 5 coil with a neighbor and see if the misfire moves",
+    "Cylinder 5 spark plug",
+    "Cylinder 5 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0306": {
+   "title": "Cylinder 6 misfire",
+   "meaning": "Cylinder 6 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 6 coil with a neighbor and see if the misfire moves",
+    "Cylinder 6 spark plug",
+    "Cylinder 6 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0307": {
+   "title": "Cylinder 7 misfire",
+   "meaning": "Cylinder 7 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 7 coil with a neighbor and see if the misfire moves",
+    "Cylinder 7 spark plug",
+    "Cylinder 7 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0308": {
+   "title": "Cylinder 8 misfire",
+   "meaning": "Cylinder 8 is not firing properly. If the check engine light is flashing, stop driving: raw fuel can overheat and ruin the catalytic converter.",
+   "severity": "high",
+   "check_first": [
+    "Swap the cylinder 8 coil with a neighbor and see if the misfire moves",
+    "Cylinder 8 spark plug",
+    "Cylinder 8 injector",
+    "Compression, if the easy checks pass"
+   ]
+  },
+  "P0325": {
+   "title": "Knock sensor 1 circuit problem",
+   "meaning": "The sensor that listens for engine knock has an electrical fault.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector",
+    "Wiring",
+    "The sensor"
+   ]
+  },
+  "P0335": {
+   "title": "Crankshaft position sensor A circuit problem",
+   "meaning": "The computer is losing the crankshaft position signal. The engine may stall or not start.",
+   "severity": "high",
+   "check_first": [
+    "Sensor connector",
+    "Wiring near hot or moving parts",
+    "The sensor"
+   ]
+  },
+  "P0340": {
+   "title": "Camshaft position sensor A circuit problem",
+   "meaning": "The computer is losing the camshaft position signal. Starts may be long and the engine may run rough.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector",
+    "Wiring",
+    "The sensor"
+   ]
+  },
+  "P0351": {
+   "title": "Ignition coil A circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil A (usually cylinder 1).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0352": {
+   "title": "Ignition coil B circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil B (usually cylinder 2).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0353": {
+   "title": "Ignition coil C circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil C (usually cylinder 3).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0354": {
+   "title": "Ignition coil D circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil D (usually cylinder 4).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0355": {
+   "title": "Ignition coil E circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil E (usually cylinder 5).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0356": {
+   "title": "Ignition coil F circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil F (usually cylinder 6).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0357": {
+   "title": "Ignition coil G circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil G (usually cylinder 7).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0358": {
+   "title": "Ignition coil H circuit problem",
+   "meaning": "The computer sees an electrical fault in the circuit for ignition coil H (usually cylinder 8).",
+   "severity": "high",
+   "check_first": [
+    "Coil connector",
+    "Swap the coil with a neighbor and see if the code moves",
+    "Coil wiring"
+   ]
+  },
+  "P0401": {
+   "title": "Exhaust gas recirculation flow too low",
+   "meaning": "Less exhaust gas is being recirculated than the computer asked for.",
+   "severity": "low",
+   "check_first": [
+    "EGR valve stuck or clogged with carbon",
+    "EGR passages",
+    "Vacuum or electrical supply to the valve"
+   ]
+  },
+  "P0420": {
+   "title": "Catalytic converter efficiency below threshold, bank 1",
+   "meaning": "The downstream oxygen sensor says the catalytic converter is not cleaning the exhaust well enough.",
+   "severity": "medium",
+   "check_first": [
+    "Exhaust leaks",
+    "Any misfire or fuel mixture codes first (fix those before judging the converter)",
+    "Downstream oxygen sensor",
+    "The converter itself, last"
+   ]
+  },
+  "P0430": {
+   "title": "Catalytic converter efficiency below threshold, bank 2",
+   "meaning": "The downstream oxygen sensor on the second bank says the catalytic converter is not cleaning the exhaust well enough.",
+   "severity": "medium",
+   "check_first": [
+    "Exhaust leaks",
+    "Any misfire or fuel mixture codes first",
+    "Downstream oxygen sensor",
+    "The converter itself, last"
+   ]
+  },
+  "P0440": {
+   "title": "EVAP system problem",
+   "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.",
+   "severity": "low",
+   "check_first": [
+    "Fuel cap: tight, seal not cracked",
+    "EVAP hoses",
+    "Purge valve and vent valve"
+   ]
+  },
+  "P0441": {
+   "title": "Gas vapor valve not flowing right",
+   "meaning": "Your car stores gas fumes in a charcoal canister, then feeds them to the engine to burn. A small electric valve near the engine, the purge valve, controls that. The computer saw the wrong flow through it. When the valve sticks open, fumes leak in at startup and the engine can stumble for a moment.",
+   "severity": "low",
+   "check_first": [
+    "Purge valve stuck open or stuck shut",
+    "Cracked or loose hose between the purge valve, the intake and the canister",
+    "Corroded plug or broken wire at the purge valve",
+    "Fuel cap loose or its seal cracked"
+   ]
+  },
+  "P0442": {
+   "title": "EVAP small leak",
+   "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.",
+   "severity": "low",
+   "check_first": [
+    "Fuel cap: tight, seal not cracked",
+    "EVAP hoses for cracks",
+    "Canister and vent valve",
+    "A smoke test finds small leaks fastest"
+   ]
+  },
+  "P0443": {
+   "title": "EVAP purge valve circuit problem",
+   "meaning": "The purge valve's electrical circuit has a fault.",
+   "severity": "low",
+   "check_first": [
+    "Purge valve connector",
+    "Wiring",
+    "Purge valve resistance"
+   ]
+  },
+  "P0444": {
+   "title": "EVAP purge valve circuit open",
+   "meaning": "The purge valve's circuit is open: a broken wire, an unplugged connector or a failed valve coil.",
+   "severity": "low",
+   "check_first": [
+    "Purge valve connector",
+    "Wiring",
+    "Purge valve resistance"
+   ]
+  },
+  "P0445": {
+   "title": "EVAP purge valve circuit shorted",
+   "meaning": "The purge valve's circuit is shorted.",
+   "severity": "low",
+   "check_first": [
+    "Wiring for rubbed-through spots",
+    "Purge valve resistance"
+   ]
+  },
+  "P0446": {
+   "title": "EVAP vent control circuit problem",
+   "meaning": "The vent valve near the charcoal canister is not working electrically, or the vent is blocked.",
+   "severity": "low",
+   "check_first": [
+    "Vent valve connector and wiring",
+    "Vent hose and filter for dirt or blockage"
+   ]
+  },
+  "P0455": {
+   "title": "EVAP large leak",
+   "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.",
+   "severity": "low",
+   "check_first": [
+    "Fuel cap: present, tight, seal not cracked",
+    "Filler neck",
+    "Disconnected EVAP hose"
+   ]
+  },
+  "P0456": {
+   "title": "EVAP very small leak",
+   "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.",
+   "severity": "low",
+   "check_first": [
+    "Fuel cap: tight, seal not cracked",
+    "A smoke test finds very small leaks fastest"
+   ]
+  },
+  "P0457": {
+   "title": "EVAP leak: fuel cap loose or off",
+   "meaning": "The EVAP system keeps fuel vapor from the tank out of the air. This is an emissions fault; the vehicle normally drives the same.",
+   "severity": "low",
+   "check_first": [
+    "Tighten the fuel cap until it clicks",
+    "Fuel cap seal"
+   ]
+  },
+  "P0461": {
+   "title": "Fuel level sensor: reading out of its expected range",
+   "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.",
+   "severity": "low",
+   "check_first": [
+    "Connector at the fuel tank",
+    "Wiring",
+    "Fuel level sender"
+   ]
+  },
+  "P0462": {
+   "title": "Fuel level sensor: signal too low",
+   "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.",
+   "severity": "low",
+   "check_first": [
+    "Connector at the fuel tank",
+    "Wiring",
+    "Fuel level sender"
+   ]
+  },
+  "P0463": {
+   "title": "Fuel level sensor: signal too high",
+   "meaning": "The fuel gauge sender signal is wrong. The gauge may be unreliable.",
+   "severity": "low",
+   "check_first": [
+    "Connector at the fuel tank",
+    "Wiring",
+    "Fuel level sender"
+   ]
+  },
+  "P0496": {
+   "title": "EVAP flow when no purge was commanded",
+   "meaning": "Vapor is flowing into the engine when the purge valve should be shut. A purge valve stuck open is the usual cause.",
+   "severity": "low",
+   "check_first": [
+    "Purge valve stuck open",
+    "Hard starts right after refueling point the same way"
+   ]
+  },
+  "P0500": {
+   "title": "Vehicle speed sensor problem",
+   "meaning": "The computer is not getting a believable road speed signal.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector",
+    "Wiring",
+    "The sensor"
+   ]
+  },
+  "P0505": {
+   "title": "Idle control system problem",
+   "meaning": "The engine is not holding the idle speed the computer asks for.",
+   "severity": "low",
+   "check_first": [
+    "Vacuum leaks",
+    "Throttle body for carbon",
+    "Idle air control valve, if fitted"
+   ]
+  },
+  "P0506": {
+   "title": "Idle speed lower than expected",
+   "meaning": "The engine idles slower than the computer asks for.",
+   "severity": "low",
+   "check_first": [
+    "Throttle body for carbon",
+    "Idle air control valve, if fitted"
+   ]
+  },
+  "P0507": {
+   "title": "Idle speed higher than expected",
+   "meaning": "The engine idles faster than the computer asks for. Extra air getting in is the usual cause.",
+   "severity": "low",
+   "check_first": [
+    "Vacuum leaks",
+    "Throttle body for carbon or a sticking plate",
+    "Intake tube seated properly"
+   ]
+  },
+  "P0562": {
+   "title": "System voltage low",
+   "meaning": "The electrical system voltage is below normal while the engine runs.",
+   "severity": "medium",
+   "check_first": [
+    "Battery terminals: clean and tight",
+    "Battery condition",
+    "Alternator output",
+    "Drive belt"
+   ]
+  },
+  "P0563": {
+   "title": "System voltage high",
+   "meaning": "The electrical system voltage is above normal. Overcharging can damage the battery and electronics.",
+   "severity": "medium",
+   "check_first": [
+    "Alternator and its voltage regulator",
+    "Battery terminals and ground connections"
+   ]
+  },
+  "P0620": {
+   "title": "Generator control circuit problem",
+   "meaning": "The computer sees a fault in the circuit it uses to control the alternator.",
+   "severity": "medium",
+   "check_first": [
+    "Alternator connector",
+    "Wiring",
+    "Alternator"
+   ]
+  },
+  "P0621": {
+   "title": "Generator lamp terminal circuit problem",
+   "meaning": "The circuit for the alternator's charge warning lamp terminal has a fault.",
+   "severity": "medium",
+   "check_first": [
+    "Alternator connector",
+    "Wiring",
+    "Alternator"
+   ]
+  },
+  "P0622": {
+   "title": "Generator field terminal circuit problem",
+   "meaning": "The circuit for the alternator's field terminal has a fault.",
+   "severity": "medium",
+   "check_first": [
+    "Alternator connector",
+    "Wiring",
+    "Alternator"
+   ]
+  },
+  "P0700": {
+   "title": "Transmission control system fault",
+   "meaning": "The transmission computer has stored a fault and asked for the check engine light. Read the transmission codes for the detail.",
+   "severity": "medium",
+   "check_first": [
+    "Other stored transmission codes",
+    "Transmission fluid level and condition"
+   ]
+  },
+  "P0715": {
+   "title": "Transmission input speed sensor circuit problem",
+   "meaning": "The transmission is not getting a good input (turbine) speed signal.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector",
+    "Wiring",
+    "Transmission fluid level and condition"
+   ]
+  },
+  "P0720": {
+   "title": "Transmission output speed sensor circuit problem",
+   "meaning": "The transmission is not getting a good output speed signal.",
+   "severity": "medium",
+   "check_first": [
+    "Sensor connector",
+    "Wiring",
+    "The sensor"
+   ]
+  },
+  "P0730": {
+   "title": "Incorrect gear ratio",
+   "meaning": "The transmission's input and output speeds do not match the gear it should be in. It may be slipping.",
+   "severity": "high",
+   "check_first": [
+    "Transmission fluid level and condition",
+    "Other stored transmission codes"
+   ]
+  },
+  "P0741": {
+   "title": "Torque converter clutch not engaging",
+   "meaning": "The torque converter clutch is not locking up when commanded.",
+   "severity": "medium",
+   "check_first": [
+    "Transmission fluid level and condition",
+    "Torque converter clutch solenoid and wiring"
+   ]
+  },
+  "P2135": {
+   "title": "Throttle position sensors A and B disagree",
+   "meaning": "The two throttle position signals do not match. The engine may go into reduced power.",
+   "severity": "high",
+   "check_first": [
+    "Connector at the throttle body",
+    "Wiring",
+    "Throttle body"
+   ]
+  },
+  "P2187": {
+   "title": "Fuel mixture too lean at idle, bank 1",
+   "meaning": "At idle the engine is getting too much air or too little fuel.",
+   "severity": "medium",
+   "check_first": [
+    "Vacuum leaks, which show most at idle",
+    "PCV valve and hoses",
+    "Mass air flow sensor (dirty)"
+   ]
+  },
+  "U0100": {
+   "title": "Lost communication with the engine computer",
+   "meaning": "Other control units cannot hear the engine computer on the vehicle's data network.",
+   "severity": "high",
+   "check_first": [
+    "Battery voltage and terminals",
+    "Engine computer fuses and grounds",
+    "Network wiring"
+   ]
+  },
+  "U0101": {
+   "title": "Lost communication with the transmission computer",
+   "meaning": "Other control units cannot hear the transmission computer on the vehicle's data network.",
+   "severity": "high",
+   "check_first": [
+    "Battery voltage and terminals",
+    "Transmission computer fuses and grounds",
+    "Network wiring"
+   ]
+  },
+  "U0121": {
+   "title": "Lost communication with the anti-lock brake computer",
+   "meaning": "Other control units cannot hear the anti-lock brake computer on the vehicle's data network.",
+   "severity": "medium",
+   "check_first": [
+    "Battery voltage and terminals",
+    "Anti-lock brake fuses and grounds",
+    "Network wiring"
+   ]
   }
+ }
 }
