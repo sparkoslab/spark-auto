@@ -54,7 +54,7 @@ Any Bluetooth **LE** (4.0) ELM327 adapter should do, about $20. Plug it in under
 
 - **Computer or Android:** Chrome, Edge or Brave. Safari and Firefox can't use Bluetooth.
 - **iPhone:** the Bluefy browser app.
-- **USB or older Bluetooth adapter:** `pip install pyserial`, then `python3 server.py --serial /dev/ttyUSB0` (or `COM5`).
+- **USB or older Bluetooth adapter:** after the first `./start.sh`, run `.venv/bin/python -m pip install pyserial`, then `./start.sh --serial /dev/ttyUSB0`. On Windows: `pip install pyserial`, then `python server.py --serial COM5`.
 
 It only ever reads. The commands that clear codes or change settings in the car aren't in the program.
 
@@ -87,9 +87,12 @@ Your manuals, scans and log stay in `vehicles/` and `my_data/` on your computer,
 ## For tinkerers
 
 ```
-python3 tools/check_vehicle.py vehicles/my-car    # what's wrong with my folder?
-pip install -r requirements-dev.txt && pytest     # the tests
-python3 tools/build_demo_pickup.py                # rebuild the demo truck (needs numpy)
+python3 tools/check_vehicle.py vehicles/my-car              # what's wrong with my folder?
+python3 tools/build_demo_pickup.py                          # rebuild the demo truck (needs numpy)
+
+# the tests, after ./start.sh has made .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
 ```
 
 Plain Python and plain JavaScript, no build step. `spark_auto/obd.py` reads the scanner, `manual.py` finds the pages, `assistant.py` answers, `web/viewer.js` draws the car.
