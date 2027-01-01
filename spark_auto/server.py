@@ -458,7 +458,9 @@ def main(argv=None):
     try:
         srv = make_server(a.port, a.lan, car=a.car, serial=a.serial, baud=a.baud)
     except OSError as e:
-        sys.exit("Port %d is busy (%s). Try: python3 server.py --port %d" % (a.port, e.strerror, a.port + 1))
+        sys.exit("Port %d is busy (%s). Try: python3 server.py --port %d" % (a.port, e.strerror, a.port + 1 if a.port < 65535 else 8321))
+    except OverflowError:
+        sys.exit("There is no port %d, they go up to 65535. Try: python3 server.py --port 8322" % a.port)
     web = "http"
     if a.cert:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

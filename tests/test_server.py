@@ -145,3 +145,24 @@ def test_strangers_are_kept_out(run):
     lan = run(lan=True)
     assert call(lan, "/api/start", host="mypc.local")[0] == 403 and call(lan, "/api/start?key=" + lan.key, host="mypc.local")[0] == 200
     assert call(lan, "/api/start", host="mypc.local", headers=[("Cookie", "auto_key=" + lan.key)])[0] == 200
+
+
+def test_an_impossible_port_is_one_sentence():
+    from spark_auto import server
+    with pytest.raises(SystemExit, match="no port 99999.*--port"):
+        server.main(["--port", "99999"])
+
+
+def test_first_start_without_internet_is_one_line(tmp_path):
+    """start.sh with a pip that fails loudly still starts, and says one plain thing about it."""
+    import os
+    import shutil
+    import subprocess
+    from conftest import ROOT
+    shutil.copy(ROOT / "start.sh", tmp_path)
+    py = tmp_path / ".venv/bin/python"
+    py.parent.mkdir(parents=True)
+    py.write_text('#!/bin/sh\ncase "$*" in *pip*) echo pip noise; echo pip noise >&2; exit 1;; *pypdf*) exit 1;; *) echo "started $*";; esac\n')
+    py.chmod(0o755)
+    r = subprocess.run(["sh", str(tmp_path / "start.sh"), "--port", "1"], capture_output=True, text=True, env=os.environ)
+    assert r.stdout.splitlines() == ["Couldn't add pypdf. PDF manuals won't be read this time; text files will.", "started server.py --port 1"] and not r.stderr

@@ -13,6 +13,6 @@ fi
 PY=python3
 if [ -x .venv/bin/python ]; then
   PY=.venv/bin/python
-  $PY -c "import pypdf" 2>/dev/null || $PY -m pip install -q --disable-pip-version-check -r requirements.txt || echo "Couldn't add pypdf. PDF manuals won't be read this time; text files will."
+  $PY -c "import pypdf" 2>/dev/null || $PY -m pip install -q --disable-pip-version-check -r requirements.txt >/dev/null 2>&1 || echo "Couldn't add pypdf. PDF manuals won't be read this time; text files will."
 fi
 exec $PY server.py "$@"

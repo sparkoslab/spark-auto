@@ -16,7 +16,9 @@ cd spark-auto
 
 Then open **http://localhost:8321**. The first start takes a minute: it makes a private `.venv` folder and adds one small package so PDF manuals can be read.
 
-No `start.sh`? `python3 server.py` works too, with nothing to install. You need Python 3.9 or newer and a current browser.
+> **Tried:** the demo, on a Mac (Python 3.9) and in a bare Linux container (Python 3.14), clicked through in Chromium and in WebKit, the engine Safari uses. **Not proven yet:** a real Bluetooth scanner on a real car, a real phone, Windows.
+
+No `start.sh`? `python3 server.py` works too, with nothing to install. You need Python 3.9 or newer, git and a current browser.
 
 ## What you get
 
@@ -38,7 +40,7 @@ No `start.sh`? `python3 server.py` works too, with nothing to install. You need 
 - **There is no data for your car in here.** You bring a 3D model and a repair manual. Without them you still get the scanner, the code list and general advice.
 - **The Bluetooth scanner code hasn't been proven on a real car yet.** It's tested with a simulated scanner only. If yours doesn't connect, open an issue with the scanner's name.
 - **Only engine codes.** Brake, airbag and other maker-only codes need a scanner made for that car.
-- Tested on a Mac with Chrome. Linux and Windows should work (`python server.py` on Windows) but haven't been tried.
+- The demo starts on a Mac (Python 3.9) and on a bare Linux container (Python 3.14), and every page was clicked through in Chromium and WebKit. Windows should work (`python server.py`) but hasn't been tried.
 
 Our own Auto app, the one in our videos, has this same look and these same controls on a private 3D model of our truck. It also has a camera co-pilot and a service planner that aren't in this repo.
 
