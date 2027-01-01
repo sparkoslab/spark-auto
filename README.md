@@ -2,6 +2,8 @@
 
 See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no subscription. After the first start it works offline, unless you point the repair chat at an AI model on the internet.
 
+**[Try it in your browser](https://sparkoslab.github.io/demo/auto/)**, nothing to install: the code lookup, a pretend scan and the 3D demo truck.
+
 ![X-ray view of the demo truck](docs/desktop-xray.png)
 
 ## Start it
@@ -89,6 +91,7 @@ Your manuals, scans and log stay in `vehicles/` and `my_data/` on your computer,
 ```
 python3 tools/check_vehicle.py vehicles/my-car              # what's wrong with my folder?
 python3 tools/build_demo_pickup.py                          # rebuild the demo truck (needs numpy)
+python3 tools/web_demo/build.py out/                        # rebuild the browser demo (needs numpy and Pillow)
 
 # the tests, after ./start.sh has made .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
