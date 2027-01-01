@@ -1,6 +1,6 @@
 # Spark Auto
 
-See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no cloud, no subscription.
+See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no subscription. After the first start it works offline, unless you point the repair chat at an AI model on the internet.
 
 ![X-ray view of the demo truck](docs/desktop-xray.png)
 
@@ -82,7 +82,7 @@ No model running? The built-in guide answers from the same notes and pages.
 
 ## Privacy
 
-Your manuals, scans and log stay in `vehicles/` and `my_data/` on your computer, and git ignores both. The page loads nothing from the internet. Questions go only to the AI address you use.
+Your manuals, scans and log stay in `vehicles/` and `my_data/` on your computer, and git ignores both. The page loads nothing from the internet. Questions go only to the AI address you use, together with your manual's pages, your last scan and your repair log. If that address is on the internet, they leave your home.
 
 ## For tinkerers
 
