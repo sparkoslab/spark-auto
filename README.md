@@ -1,6 +1,6 @@
 # Spark Auto
 
-[![License: free for personal use](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue)](LICENSE) [![Commercial use: paid license](https://img.shields.io/badge/commercial_use-paid_license-orange)](COMMERCIAL_LICENSE.md)
+[![CI](https://github.com/sparkoslab/spark-auto/actions/workflows/ci.yml/badge.svg)](https://github.com/sparkoslab/spark-auto/actions/workflows/ci.yml) [![License: free for personal use](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue)](LICENSE) [![Commercial use: paid license](https://img.shields.io/badge/commercial_use-paid_license-orange)](COMMERCIAL_LICENSE.md)
 
 See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no subscription. After the first start it works offline, unless you point the repair chat at an AI model on the internet.
 
