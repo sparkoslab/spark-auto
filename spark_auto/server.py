@@ -1,4 +1,6 @@
 """The web server. Python's standard library only."""
+from __future__ import annotations
+
 import argparse
 import asyncio
 import datetime
@@ -19,13 +21,13 @@ from pathlib import Path
 from socketserver import TCPServer
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
-from . import assistant, obd, vehicles
+from . import assistant, audio_diag, cam_copilot, garage_db, maintenance, obd, vehicles
 from .manual import Manual, cite, tokens
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 LOG_TYPES = ("scan", "repair", "maintenance", "event")
-MAX_BODY = 2_000_000                       # a scan or a question is a few KB. This only stops a runaway request from filling memory
+MAX_BODY = 8_000_000                       # allows up to 4.5 MB receipt photos/PDFs while stopping runaway requests
 URGENCY = {"low": "safe", "medium": "soon", "high": "stop"}
 AREAS = {"0": "fuel, air or emissions", "1": "fuel and air", "2": "fuel and air (injectors)", "3": "ignition or misfire", "4": "emissions (exhaust or fuel vapor)", "5": "speed, idle or electrical supply", "6": "engine computer",
          "7": "transmission", "8": "transmission", "9": "transmission"}
@@ -129,15 +131,42 @@ class Scanner:
 
 
 class Garage:
-    """The cars, and which one is open. Each car keeps its own log, last scan and manual index in my_data/."""
+    """The cars, and which one is open. Each car keeps its profile, log, receipts, last scan and manual index in my_data/."""
 
     def __init__(self, folder, data, want=""):
         self.root, self.data, self.lock, self.cars, self.manuals = Path(folder), Path(data), threading.RLock(), {}, {}
         self.settings = read_json(self.data / "settings.json", {})
+        self.db = garage_db.GarageDB(self.data)
         self.want = want
+        self._sync_folders_to_db()
+
+    def _folder_ids(self):
+        return [p.name for p in vehicles.folders(self.root)]
+
+    def _sync_folders_to_db(self):
+        with self.lock:
+            for vid in self._folder_ids():
+                if self.db.get_vehicle(vid) is None:
+                    name = vehicles.pretty(vid)
+                    mileage = 82450 if vid == "demo-pickup" else 0
+                    year = 2021 if vid == "demo-pickup" else None
+                    make = "Demo" if vid == "demo-pickup" else ""
+                    model = "Pickup" if vid == "demo-pickup" else ""
+                    trim = "V6 Crew Cab" if vid == "demo-pickup" else ""
+                    engine = "3.5L V6" if vid == "demo-pickup" else ""
+                    try:
+                        c = vehicles.load(self.root / vid)
+                        name = c["name"]
+                    except vehicles.VehicleError:
+                        pass
+                    self.db.ensure_vehicle(vid, name, folder_id=vid, year=year, make=make, model=model, trim=trim, engine=engine, mileage=mileage)
+                self.db.import_legacy_log(vid, self.data / vid / "log.json")
 
     def ids(self):
-        return [p.name for p in vehicles.folders(self.root)]
+        self._sync_folders_to_db()
+        fids = self._folder_ids()
+        db_ids = [v["id"] for v in self.db.list_vehicles()]
+        return list(dict.fromkeys(fids + db_ids))
 
     def current(self):
         ids = self.ids()
@@ -151,7 +180,7 @@ class Garage:
 
     def pick(self, vid):
         if vid not in self.ids():
-            raise UserError("That car isn't in the vehicles folder any more.")
+            raise UserError("That car isn't in the garage any more.")
         self.want = ""
         self.set(car=vid)
 
@@ -160,34 +189,57 @@ class Garage:
             self.settings.update(kw)
             save_json(self.data / "settings.json", self.settings)
 
+    def _backing_folder(self, vid):
+        if (self.root / vid).is_dir():
+            return vid
+        v = self.db.get_vehicle(vid)
+        if v and v.get("folder_id") and (self.root / v["folder_id"]).is_dir():
+            return v["folder_id"]
+        return ""
+
     def car(self, vid=None):
         """Read again whenever a file in the folder changes, so editing vehicle.json only needs a page reload."""
         vid = vid or self.current()
         if vid not in self.ids():
-            raise UserError("That car isn't in the vehicles folder.")
-        folder = self.root / vid
+            raise UserError("That car isn't in the garage any more.")
+        backing = self._backing_folder(vid)
+        profile = self.db.get_vehicle(vid)
+        if not backing:
+            name = profile["name"] if profile else vehicles.pretty(vid)
+            about = " · ".join(x for x in [profile.get("engine", ""), profile.get("trim", "")] if x) if profile else ""
+            return dict(id=vid, name=name, about=about, demo=False, model=None, stamp=0, parts=[], jobs=[], layers=[], objects=[], notes=[], note="")
+        folder = self.root / backing
         sign = [(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in sorted(folder.rglob("*")) if p.suffix.lower() in (".json", ".glb", ".gltf", ".obj", ".fbx", ".stl", ".blend")]
         with self.lock:
-            old = self.cars.get(vid)
+            old = self.cars.get(backing)
             if not old or old[0] != sign:
                 try:
                     old = (sign, vehicles.load(folder), "")
                 except vehicles.VehicleError as e:
                     old = (sign, None, str(e))
-                self.cars[vid] = old
+                self.cars[backing] = old
         if not old[1]:
-            raise UserError("%s: %s" % (vid, old[2]))
-        return old[1]
+            raise UserError("%s: %s" % (backing, old[2]))
+        c = dict(old[1])
+        if profile and vid != backing:
+            c["id"] = vid
+            c["name"] = profile["name"]
+            c["model_folder"] = backing
+            meta = " · ".join(x for x in [profile.get("engine", ""), profile.get("trim", "")] if x)
+            if meta:
+                c["about"] = meta
+        return c
 
     def manual(self, vid=None):
         vid = vid or self.current()
+        backing = self._backing_folder(vid) or vid
         with self.lock:
-            m = self.manuals.get(vid) or self.manuals.setdefault(vid, Manual(self.root / vid, self.data / vid / "manual_index.json"))
+            m = self.manuals.get(backing) or self.manuals.setdefault(backing, Manual(self.root / backing, self.data / backing / "manual_index.json"))
         m.refresh(wait=.6)                                 # a small manual is ready right away, a big one keeps reading in the background
         return m
 
-    def file(self, name):
-        return self.data / self.current() / name
+    def file(self, name, vid=None):
+        return self.data / (vid or self.current()) / name
 
     def list(self):
         out = []
@@ -200,6 +252,37 @@ class Garage:
                 row["error"] = str(e)
             out.append(row)
         return dict(cars=out, current=self.current(), folder=str(self.root))
+
+    def vehicles_rich(self):
+        """Full multi-vehicle garage payload with profiles, mileage, oil spec, alerts, and receipt counts."""
+        base = self.list()
+        rich = []
+        for row in base["cars"]:
+            vid = row["id"]
+            prof = self.db.get_vehicle(vid) or self.db.ensure_vehicle(vid, row["name"], folder_id=self._backing_folder(vid))
+            entries = self.db.list_entries(vid)
+            sched = maintenance.compute_schedule(prof["mileage"], prof["oil_spec"], entries)
+            rich.append(
+                dict(
+                    row,
+                    year=prof["year"],
+                    make=prof["make"],
+                    model_name=prof["model"],
+                    trim=prof["trim"],
+                    engine=prof["engine"],
+                    vin=prof["vin"],
+                    plate=prof["plate"],
+                    mileage=prof["mileage"],
+                    mileage_source=prof["mileage_source"],
+                    mileage_updated=prof["mileage_updated"],
+                    oil_spec=prof["oil_spec"],
+                    folder_id=prof["folder_id"],
+                    alerts=sched["counts"],
+                    log_count=len(entries),
+                    receipt_count=self.db.receipt_count(vid),
+                )
+            )
+        return dict(vehicles=rich, current=base["current"], folder=base["folder"], folders=self._folder_ids())
 
 
 def log_read(path):
@@ -243,8 +326,8 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, bytes):
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(code)
-        for k, v in (("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith(("text/", "application/j")) else "")), ("Content-Length", str(len(body))), ("Cache-Control", cache), ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
-                     ("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; frame-ancestors 'none'"), *extra):
+        for k, v in (("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith(("text/", "application/j")) and "charset=" not in ctype else "")), ("Content-Length", str(len(body))), ("Cache-Control", cache), ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
+                     ("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; frame-ancestors 'none'"), *extra):
             self.send_header(k, v)
         self.end_headers()
         if self.command != "HEAD":
@@ -285,6 +368,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.safely(self.post)
 
+    def _start_payload(self):
+        s = self.server
+        car = s.garage.car()
+        vid = car["id"]
+        prof = s.garage.db.get_vehicle(vid)
+        model_folder = car.get("model_folder") or vid
+        car_out = dict({k: v for k, v in car.items() if k != "objects"}, url="/model/%s/%d.glb" % (quote(model_folder), car["stamp"]) if car["model"] else None, objects=car["objects"])
+        if prof:
+            car_out["profile"] = prof
+        return dict(car=car_out,
+                    codes=[dict(id=k, title=v["title"], urgency=v["urgency"]) for k, v in s.codes.items()],
+                    cmds=dict(init=obd.INIT, wake=obd.WAKE, full=obd.FULL_CMDS, live=obd.LIVE_CMDS),
+                    serial=bool(s.scanner.port))
+
     def get(self):
         url, s = urlparse(self.path), self.server
         if not self.allowed(url):
@@ -298,13 +395,39 @@ class Handler(BaseHTTPRequestHandler):
                 return self.file(WEB, p[8:])
             if p.startswith("/model/"):
                 car = s.garage.car(p[7:].split("/")[0])
-                return self.file(s.garage.root / car["id"], car["model"] or "", cache="private, max-age=31536000, immutable")
+                backing = car.get("model_folder") or car["id"]
+                return self.file(s.garage.root / backing, car["model"] or "", cache="private, max-age=31536000, immutable")
             if p == "/api/start":
-                car = s.garage.car()
-                return self.send(200, dict(car=dict({k: v for k, v in car.items() if k != "objects"}, url="/model/%s/%d.glb" % (quote(car["id"]), car["stamp"]) if car["model"] else None, objects=car["objects"]),
-                                           codes=[dict(id=k, title=v["title"], urgency=v["urgency"]) for k, v in s.codes.items()], cmds=dict(init=obd.INIT, wake=obd.WAKE, full=obd.FULL_CMDS, live=obd.LIVE_CMDS), serial=bool(s.scanner.port)))
+                return self.send(200, self._start_payload())
             if p == "/api/garage":
                 return self.send(200, s.garage.list())
+            if p == "/api/vehicles":
+                return self.send(200, s.garage.vehicles_rich())
+            if p == "/api/maintenance":
+                vid = q.get("vehicle_id") or s.garage.current()
+                prof = s.garage.db.get_vehicle(vid)
+                if not prof:
+                    raise UserError("Vehicle not found.")
+                entries = s.garage.db.list_entries(vid)
+                sched = maintenance.compute_schedule(prof["mileage"], prof["oil_spec"], entries)
+                return self.send(200, dict(vehicle=prof, **sched))
+            if p == "/api/audio/profiles":
+                return self.send(200, dict(profiles=audio_diag.SIGNATURES, disclaimer=audio_diag.DISCLAIMER))
+            if p == "/api/copilot/info":
+                return self.send(200, dict(orientations=list(cam_copilot.WRENCH_ORIENTATIONS.values()), modes=list(cam_copilot.MULTIMETER_MODES.values()), local_note=cam_copilot.LOCAL_NOTE))
+            if p.startswith("/api/receipts/"):
+                rid = p[len("/api/receipts/"):].strip("/")
+                got = s.garage.db.get_receipt_file(rid)
+                if not got:
+                    return self.send(404, dict(error="Receipt not found."))
+                raw, mime, fname = got
+                disp = 'inline; filename="%s"' % fname.replace('"', "")
+                return self.send(200, raw, mime, extra=[("Content-Disposition", disp)], cache="private, max-age=86400")
+            if p == "/api/export":
+                vid = q.get("vehicle_id") or s.garage.current()
+                fmt = "html" if q.get("format") == "html" else "json"
+                raw, ctype, fname = s.garage.db.export_history(vid, fmt)
+                return self.send(200, raw, ctype, extra=[("Content-Disposition", 'attachment; filename="%s"' % fname)])
             if p == "/api/ai":
                 return self.send(200, s.brain.status("fresh" in q))
             if p == "/api/lookup":
@@ -314,7 +437,9 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/pages":
                 return self.send(200, dict(pages=self.pages(q.get("q", ""), 3)))
             if p == "/api/log":
-                return self.send(200, log_read(s.garage.file("log.json")))
+                vid = q.get("vehicle_id") or s.garage.current()
+                entries = s.garage.db.list_entries(None if vid == "all" else vid, kind=q.get("type", ""), query=q.get("q", ""))
+                return self.send(200, dict(entries=entries, vehicle_id=vid))
             if p == "/api/scan":
                 return self.send(200, s.scanner.state())
             if p == "/api/my-codes":
@@ -382,11 +507,18 @@ class Handler(BaseHTTPRequestHandler):
     def keep_scan(self, scan):
         self.server.web_scan = scan
         save_json(self.server.garage.file("last_scan.json"), dict(scan, when=datetime.datetime.now().isoformat(timespec="minutes")))
+        # Auto-sync OBD-II PID 0xA6 odometer into active vehicle mileage when reported
+        if scan.get("odometer_mi") and not scan.get("demo"):
+            try:
+                self.server.garage.db.update_mileage(self.server.garage.current(), scan["odometer_mi"], source="obd_0xA6")
+            except ValueError:
+                pass
 
     def chat(self, body):
         """The answer as it's written: one event per line, so words show up as they arrive."""
         s = self.server
-        turn = s.assistant.ask(body, s.garage.car(), s.garage.manual(), self.scan_now(), log_read(s.garage.file("log.json"))["entries"])
+        entries = s.garage.db.list_entries(s.garage.current())
+        turn = s.assistant.ask(body, s.garage.car(), s.garage.manual(), self.scan_now(), entries)
         first = next(turn)                                 # a bad question fails here, as a normal error, before the stream starts
         self.send_response(200)
         for k, v in (("Content-Type", "text/event-stream; charset=utf-8"), ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"), ("Connection", "close")):
@@ -439,19 +571,100 @@ class Handler(BaseHTTPRequestHandler):
                 s.scanner.stop()
                 return self.send(200, s.scanner.state())
             if url.path == "/api/log":
+                vid = str(body.get("vehicle_id") or s.garage.current())
                 with s.garage.lock:
-                    log_add(s.garage.file("log.json"), body)
-                return self.send(200, dict(ok=True))
-            if url.path == "/api/car":
+                    entry = s.garage.db.add_entry(vid, body)
+                    # Keep legacy log.json mirrored for simple file inspection
+                    save_json(s.garage.file("log.json", vid), dict(entries=s.garage.db.list_entries(vid)))
+                return self.send(200, dict(ok=True, entry=entry))
+            if url.path == "/api/receipts":
+                vid = str(body.get("vehicle_id") or s.garage.current())
+                entry_id = str(body.get("entry_id") or "").strip()
+                if not entry_id:
+                    raise UserError("Pick a service log entry to attach the receipt to.")
+                rec = s.garage.db.add_receipt(vid, entry_id, body)
+                return self.send(200, dict(ok=True, receipt=rec))
+            if url.path == "/api/vehicles":
+                v = s.garage.db.upsert_vehicle(body)
+                if body.get("select"):
+                    s.garage.pick(v["id"])
+                    s.scanner.stop()
+                    s.scanner.st, s.web_scan = dict(state="idle"), None
+                return self.send(200, dict(ok=True, vehicle=v))
+            if url.path in ("/api/car", "/api/vehicles/select"):
                 s.garage.pick(str(body.get("id") or ""))
                 s.scanner.stop()
                 s.scanner.st, s.web_scan = dict(state="idle"), None      # one car's codes never show up on another
-                return self.send(200, dict(ok=True))
+                return self.send(200, dict(ok=True, start=self._start_payload()))
+            if url.path == "/api/vehicles/mileage":
+                vid = str(body.get("vehicle_id") or s.garage.current())
+                src = str(body.get("source") or "manual")
+                v = s.garage.db.update_mileage(vid, body.get("mileage"), source=src)
+                entries = s.garage.db.list_entries(vid)
+                sched = maintenance.compute_schedule(v["mileage"], v["oil_spec"], entries)
+                return self.send(200, dict(ok=True, vehicle=v, **sched))
+            if url.path == "/api/maintenance/oil":
+                vid = str(body.get("vehicle_id") or s.garage.current())
+                v = s.garage.db.update_oil_spec(vid, body)
+                entries = s.garage.db.list_entries(vid)
+                sched = maintenance.compute_schedule(v["mileage"], v["oil_spec"], entries)
+                return self.send(200, dict(ok=True, vehicle=v, **sched))
+            if url.path == "/api/maintenance/complete":
+                vid = str(body.get("vehicle_id") or s.garage.current())
+                prof = s.garage.db.get_vehicle(vid)
+                if not prof:
+                    raise UserError("Vehicle not found.")
+                item_id = str(body.get("item_id") or "")
+                item = next((x for x in maintenance.FACTORY_SCHEDULE if x["id"] == item_id), None)
+                if not item:
+                    raise UserError("Unknown maintenance item.")
+                entry = s.garage.db.add_entry(
+                    vid,
+                    dict(
+                        date=str(body.get("date") or datetime.date.today().isoformat()),
+                        miles=body.get("miles") if body.get("miles") not in (None, "") else prof["mileage"],
+                        type="maintenance",
+                        category=item["category"],
+                        title=str(body.get("title") or item["name"]),
+                        shop=str(body.get("shop") or "DIY"),
+                        cost_usd=body.get("cost_usd"),
+                        notes=str(body.get("notes") or f"Completed {item['name']}."),
+                    ),
+                )
+                prof = s.garage.db.get_vehicle(vid)
+                entries = s.garage.db.list_entries(vid)
+                sched = maintenance.compute_schedule(prof["mileage"], prof["oil_spec"], entries)
+                return self.send(200, dict(ok=True, entry=entry, vehicle=prof, **sched))
+            if url.path == "/api/audio/analyze":
+                return self.send(200, audio_diag.analyze_request(body))
+            if url.path == "/api/copilot/wrench":
+                return self.send(
+                    200,
+                    cam_copilot.wrench_direction(
+                        orientation=str(body.get("orientation") or "facing"),
+                        left_hand=bool(body.get("left_hand")),
+                        goal=str(body.get("goal") or "loosen"),
+                        handle_clock=int(body.get("handle_clock") or 12),
+                        frame_b64=str(body.get("frame_b64") or ""),
+                    ),
+                )
+            if url.path == "/api/copilot/multimeter":
+                return self.send(
+                    200,
+                    cam_copilot.multimeter_coach(
+                        mode=str(body.get("mode") or "dc_v"),
+                        reading=str(body.get("reading") or ""),
+                        target=str(body.get("target") or "battery"),
+                        red_jack_actual=str(body.get("red_jack_actual") or ""),
+                        black_jack_actual=str(body.get("black_jack_actual") or "COM"),
+                        frame_b64=str(body.get("frame_b64") or ""),
+                    ),
+                )
             if url.path == "/api/ai":
                 s.brain.pick = str(body.get("model") or "")
                 s.garage.set(model=s.brain.pick)
                 return self.send(200, s.brain.status())
-        except (UserError, obd.ScanError, assistant.Unclear) as e:
+        except (UserError, ValueError, obd.ScanError, assistant.Unclear) as e:
             return self.send(400, dict(error=str(e)))
         self.send(404, dict(error="Not found."))
 
@@ -491,7 +704,7 @@ def lan_address():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="server.py", description="Spark Auto: a 3D view of your car, an OBD-II code reader and a repair chat that answers from your own manual.")
+    ap = argparse.ArgumentParser(prog="server.py", description="Spark Auto: multi-vehicle 3D garage, OBD-II reader, acoustic & camera co-pilot, maintenance alerts and local receipt vault.")
     ap.add_argument("--port", type=int, default=int(os.environ.get("SPARK_AUTO_PORT", 8321)))
     ap.add_argument("--car", default="", help="folder name in vehicles/ to open")
     ap.add_argument("--lan", action="store_true", help="let other devices on your network open it, with the key it prints")

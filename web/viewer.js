@@ -391,9 +391,15 @@ window.Viewer = (() => {
   }
 
   /* ---- opening the page ---- */
+  function vehicleBar() {
+    const list = window.GARAGE_LIST || [], prof = CAR.profile || {};
+    const meta = [prof.engine || CAR.about || "", prof.mileage ? miles(prof.mileage) : ""].filter(Boolean).join(" · ");
+    const picker = list.length > 1 ? `<select id="switch3d" aria-label="Switch vehicle">${list.map(v => `<option value="${esc(v.id)}" ${v.id === CAR.id ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select>` : "";
+    return `<div class="vbar3d" data-vbar3d><div class="vbar3d-info"><button class="btn" data-page="vehicles">← Back to Garage</button><div><b>${esc(CAR.name)}</b>${meta ? `<div class="faint">${esc(meta)}</div>` : ""}</div></div><div class="vbar3d-actions">${picker}<button class="btn" data-page="vehicles">Switch Vehicle</button></div></div>`;
+  }
   function shell() {
     const views = [["body", "Show body"], ["cut", "X-ray body"], ["hood", "Lift hood"], ["cover", "Engine cover"], ["engine", "Engine bay"], ["under", "Underbody / brakes"], ["codes", "My codes"], ["reset", "Reset view"]];
-    page.innerHTML = `<h1>${esc(CAR.name)}</h1><p class="sub">${parts().length} part${parts().length === 1 ? "" : "s"}. Tap one, or pick a job. Drag to turn it, pinch or scroll to zoom.</p>
+    page.innerHTML = `${vehicleBar()}<h1>${esc(CAR.name)}</h1><p class="sub">${parts().length} part${parts().length === 1 ? "" : "s"}. Tap one, or pick a job. Drag to turn it, pinch or scroll to zoom.</p>
     <form class="search" id="form3d"><input id="find3d" type="search" aria-label="Find a job or part" placeholder="Find a job, part or code" autocomplete="off" enterkeyhint="search"></form>
     <div class="grid3d"><div class="left3d"><div class="stage3d" id="stage3d"><p class="eyebrow on3d">Spark OS Lab · Auto</p><div class="wait3d" id="wait3d">Opening the 3D model…</div><div class="name3d" id="name3d"></div></div>
     <div class="ctl3d" role="group" aria-label="View">${views.map(([k, t]) => `<button class="btn" data-view3d="${k}">${t}</button>`).join("")}</div>
@@ -413,7 +419,7 @@ window.Viewer = (() => {
     page.dataset.wired = "1";
   }
   function canDraw() { try { const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"); if (!g) return false; const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return true; } catch { return false; } }
-  function flat(why, garage) { problem = why; page.classList.add("flat3d"); $("#wait3d").innerHTML = `<div><p>${esc(why)}</p>${garage ? `<div class="btns gap"><button class="btn primary" data-page="garage">Open the garage</button></div>` : ""}</div>`; }
+  function flat(why, garage) { problem = why; page.classList.add("flat3d"); $("#wait3d").innerHTML = `<div><p>${esc(why)}</p>${garage ? `<div class="btns gap"><button class="btn primary" data-page="vehicles">Back to Vehicles</button></div>` : ""}</div>`; }
   async function build() {
     page = $("#car"); shell(); panel(parts().length || CAR.jobs.length ? listCard() : ""); press();
     if (!CAR.url) return flat("This car has no 3D model yet. Drop a .glb file in its folder.", true);
@@ -434,5 +440,13 @@ window.Viewer = (() => {
     opening = opening || build().then(() => { ready = true; }).finally(() => { opening = null; });
     return opening;
   }
-  return {open, part, job, set, get three() { return three; }, get state() { return {view, bodyOn, xray, hoodUp, cover: coverOn(), problem, sel, ready, apart, solid, off: [...off]}; }};
+  function refreshHeader() {
+    if (!page) return;
+    const oldBar = page.querySelector("[data-vbar3d]");
+    if (oldBar) oldBar.outerHTML = vehicleBar();
+    const h1 = page.querySelector("h1");
+    if (h1) h1.textContent = CAR.name;
+  }
+  function resetCar() { ready = false; sel = null; problem = ""; three = null; if (page) page.classList.remove("flat3d"); }
+  return {open, part, job, set, refreshHeader, resetCar, get three() { return three; }, get state() { return {view, bodyOn, xray, hoodUp, cover: coverOn(), problem, sel, ready, apart, solid, off: [...off]}; }};
 })();

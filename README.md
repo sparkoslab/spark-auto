@@ -4,7 +4,7 @@
 
 See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no subscription. After the first start it works offline, unless you point the repair chat at an AI model on the internet.
 
-**[Try it in your browser](https://sparkoslab.github.io/demo/auto/)**, nothing to install: the code lookup, a pretend scan and the 3D demo truck.
+**[Try it in your browser](https://sparkoslab.github.io/demo/auto/)**, nothing to install: a 3-vehicle 3D garage, simulated OBD-II scan, live FFT acoustic listener, wrench & multimeter co-pilot, aftermarket oil alerts, and a local receipt vault.
 
 ![X-ray view of the demo truck](docs/desktop-xray.png)
 
@@ -26,11 +26,12 @@ No `start.sh`? `python3 server.py` works too, with nothing to install. You need 
 
 | | |
 |---|---|
-| **3D** | Show body, X-ray body, lift hood, engine cover, engine bay, underbody, my codes, pull it apart. Drag to turn, pinch to zoom, tap any part. |
-| **Scan** | Reads codes, the freeze frame, live dials and smog-check status from a Bluetooth ELM327 scanner. **Try the demo** shows a full scan with no scanner. |
+| **Vehicles & 3D** | Manage multiple vehicles (year, make, model, trim, engine, VIN/plate, mileage, oil spec). Tap any vehicle to open straight into its interactive 3D view (X-ray, hood, exploded parts, switch vehicle bar). |
+| **Co-Pilot (Mic & Cam)** | 100% local WebAudio FFT acoustic listener (rod knock, belt squeal, bearing hum, misfire cadence, vacuum hiss, brake grind) + camera HUD for bolt/wrench direction (upside-down, rear-facing, left-hand thread) and multimeter probe placement & reading coach. |
+| **Scan** | Reads codes, freeze frame, live dials, smog-check readiness, and OBD-II odometer/distance PIDs (`0xA6`, `0x31`) from a Bluetooth ELM327 scanner. **Try the demo** shows a full scan with no scanner. |
 | **Ask Spark** | A repair chat that gets the right pages of *your* manual, your last scan and your repair log with every question. |
 | **Look up** | 94 common trouble codes in plain words: what it means, what to check first, and whether you can drive it. |
-| **Log, Garage** | What you've done to each car, and as many cars as you like. |
+| **Log, Oil & Vault** | Smart mileage & manufacturer maintenance alerts, aftermarket full-synthetic oil & severe-duty interval adjuster (e.g., Amsoil 15k, Mobil 1 10k), and a local SQLite service logbook with photo/PDF receipt vault and 1-click HTML/JSON export. |
 
 ![Demo scan: P0441 with its freeze frame](docs/desktop-scan.png)
 
@@ -44,13 +45,13 @@ No `start.sh`? `python3 server.py` works too, with nothing to install. You need 
 - **Only engine codes.** Brake, airbag and other maker-only codes need a scanner made for that car.
 - The demo starts on a Mac (Python 3.9) and on a bare Linux container (Python 3.14), and every page was clicked through in Chromium and WebKit. Windows should work (`python server.py`) but hasn't been tried.
 
-Our own Auto app, the one in our videos, has this same look and these same controls on a private 3D model of our truck. It also has a camera co-pilot and a service planner that aren't in this repo.
+Our own Auto app uses this same interface on a private 3D model.
 
 ## Add your car
 
 1. Make a folder: `vehicles/my-car/`
 2. Drop in a 3D model (any `.glb`) and your repair manual (`.pdf`, `.md` or `.txt`).
-3. Open **Garage**, press **Check again**, then **Open this car**.
+3. Open **Vehicles**, add your vehicle (or press **Check again** under Local Folders), then tap it to open in 3D.
 
 Every named object in the 3D file becomes a part you can tap. [vehicles/README.md](vehicles/README.md) shows how to add your own part names, notes and jobs.
 
@@ -74,7 +75,7 @@ prints a link with a private key that opens it on any device on your home networ
 
 ## Connect a local AI model
 
-Start any server with an OpenAI-style address and Spark Auto finds it by itself: **Ollama, LM Studio, llama.cpp or vLLM** on their usual ports. Pick the model on the **Garage** page.
+Start any server with an OpenAI-style address and Spark Auto finds it by itself: **Ollama, LM Studio, llama.cpp or vLLM** on their usual ports. Pick the model under **Local 3D Folders & Local AI Model** on the **Vehicles** page.
 
 ```
 SPARK_AUTO_LLM_URL=http://localhost:1234/v1     # somewhere else, or "off"

@@ -3,7 +3,7 @@ desktop; a browser that Playwright hasn't installed is skipped."""
 import pytest
 
 sync_api = pytest.importorskip("playwright.sync_api")
-PAGES = ("home", "scan", "car", "spark", "lookup", "log", "garage")
+PAGES = ("home", "scan", "vehicles", "copilot", "spark", "lookup", "log")
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +43,7 @@ def test_refresh_back_forward_and_links(run, play, name, width, height):
         for page in PAGES[1:]:
             p.go_forward()
             shown(page)
-        for address, page in (("garage", "garage"), ("nonsense", "home")):
+        for address, page in (("vehicles", "vehicles"), ("garage", "vehicles"), ("copilot", "copilot"), ("nonsense", "home")):
             p.goto("about:blank")
             p.goto(url + "/#" + address)
             shown(page)

@@ -63,7 +63,9 @@ class Page:
         self.p.click(".nav [data-page=%s]" % page)
 
     def open3d(self):
-        self.go("car")
+        self.go("vehicles")
+        self.p.wait_for_selector("[data-opencar]")
+        self.p.click("[data-opencar]")
         self.until("() => !!window.Viewer && Viewer.state.ready")
         assert self.p.evaluate("Viewer.state.problem") == ""
         self.still()
@@ -213,7 +215,7 @@ def test_your_own_car(run, chrome, tmp_path):
     pdf(root / "my-car" / "manual.pdf", [["Alternator", "Alternator mounting bolt torque: 41 ft-lb"]])
     s = run(folder=root)
     g = Page(chrome, s.url)
-    g.go("garage")
+    g.go("vehicles")
     g.p.click("[data-vehicle=my-car] [data-opencar]")
     g.until("() => !!window.Viewer && Viewer.state.ready")
     g.still()
@@ -231,7 +233,7 @@ def test_your_own_car(run, chrome, tmp_path):
     g.p.press("#ask", "Enter")
     g.p.wait_for_selector("#chat [data-engine=guide]")
     assert "41 ft-lb" in g.p.inner_text("#chat") and "demo" not in g.p.inner_text("#chat").lower()
-    g.go("garage")
+    g.go("vehicles")
     g.p.click("[data-vehicle=just-a-manual] [data-opencar]")
     g.p.wait_for_selector(".flat3d")
     assert "no 3D model yet" in g.p.inner_text("#wait3d")

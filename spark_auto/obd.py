@@ -158,6 +158,7 @@ FROZEN = (0x0C, 0x0D, 0x05, 0x04, 0x06, 0x07, 0x08, 0x09, 0x10, 0x0F, 0x0E, 0x11
 EXTRA = {
     0x21: ("miles_with_light", "Miles driven with the light on", "mi", 2, lambda b: round(word(b) * 0.621371)),
     0x31: ("miles_since_clear", "Miles since codes were cleared", "mi", 2, lambda b: round(word(b) * 0.621371)),
+    0xA6: ("odometer_mi", "Odometer (OBD-II PID 0xA6)", "mi", 4, lambda b: round(((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) / 10 * 0.621371)),
 }
 MONITORS = (("catalyst", "Catalytic converter", 0), ("heated_catalyst", "Heated catalytic converter", 1), ("evap", "EVAP (fuel vapor)", 2), ("air_pump", "Air pump", 3),
             ("o2", "Exhaust sensors", 5), ("o2_heater", "Exhaust sensor heaters", 6), ("egr_vvt", "EGR / valve timing", 7))
@@ -333,7 +334,7 @@ class DemoCar:
             "0100": "41 00 BE 3F E8 13", "03": "43 01 04 41", "07": "47 01 04 41", "0A": "4A 00",
             "010C": "41 0C %02X %02X" % divmod(rpm, 256), "0105": "41 05 %02X" % cool, "0142": "41 42 %02X %02X" % divmod(volts, 256),
             "0106": "41 06 %02X" % (127 + w % 4), "0107": "41 07 84", "0108": "41 08 %02X" % (126 + w % 5), "0109": "41 09 83",
-            "010D": "41 0D 00", "012E": "41 2E %02X" % (w * 6), "0101": "41 01 81 07 65 04", "0121": "41 21 00 3A", "0131": "41 31 02 33",
+            "010D": "41 0D 00", "012E": "41 2E %02X" % (w * 6), "0101": "41 01 81 07 65 04", "0121": "41 21 00 3A", "0131": "41 31 02 33", "01A6": "41 A6 00 14 3F 3A",
             "0104": "41 04 %02X" % (44 + w), "0110": "41 10 %02X %02X" % divmod(480 + w * 9, 256), "010F": "41 0F 43", "010E": "41 0E %02X" % (150 + w % 4), "0111": "41 11 %02X" % (38 + w % 3),
             "0134": "41 34 %02X %02X 80 00" % divmod(32768 + (w - 4) * 90, 256), "0138": "41 38 %02X %02X 80 00" % divmod(32768 - (w - 4) * 80, 256),
             "0115": "41 15 %02X FF" % (138 + w), "0119": "41 19 %02X FF" % (142 - w), "012F": "41 2F 9E",
