@@ -220,7 +220,7 @@ def build(out):
         facts = data(srv, dict(size=len(truck), load=len(truck) + sum(len(gzip.compress((out / "vendor/three" / f).read_bytes(), 6)) for f in libs)))
         srv.shutdown()
         srv.server_close()
-    note = "/* Made by tools/web_demo/build.py in %s. Don't edit this copy. MIT License. */\n" % REPO
+    note = "/* Made by tools/web_demo/build.py in %s. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */\n" % REPO
     shim = (HERE / "demo.js").read_text(encoding="utf-8")
     app = '"use strict";\nconst DEMO_DATA = %s;\n%s' % (json.dumps(facts, ensure_ascii=False, separators=(",", ":")), shim) + patched("app.js").replace('"use strict";\n', "", 1)
     for word in ("bluetooth.", "requestDevice", "localStorage", "sessionStorage", "indexedDB", "document.cookie", "sendBeacon", "XMLHttpRequest", "WebSocket", "/static/"):
@@ -230,7 +230,7 @@ def build(out):
     (out / "style.css").write_text(note + (ROOT / "web/style.css").read_text(encoding="utf-8") + (HERE / "demo.css").read_text(encoding="utf-8"), encoding="utf-8")
     codes = "".join('<a class="row" id="%s" href="/guides/check-engine-light-codes/#%s"><span class="g"><span class="code">%s</span> %s</span></a>' % (k, k.lower(), k, html.escape(v["title"])) for k, v in facts["codes"].items())
     bye = """    <footer class="after"><p>Like it? The whole app is free on <a href="%s" target="_blank" rel="noopener">GitHub</a>, and a star there helps other people find it.</p>
-    <p class="faint">This page stores nothing and sends nothing. General advice, not a diagnosis of your car. <a href="/guides/check-engine-light-codes/">All %d codes on one page</a> · <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">MIT License</a> · <a href="vendor/three/LICENSE.txt">three.js license</a> · <a href="TRUCK-LICENSE.txt">Truck: CC0</a></p></footer>\n""" % (REPO, len(facts["codes"]))
+    <p class="faint">This page stores nothing and sends nothing. General advice, not a diagnosis of your car. <a href="/guides/check-engine-light-codes/">All %d codes on one page</a> · <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">Free for personal use</a> · <a href="/licensing/">Commercial license</a> · <a href="vendor/three/LICENSE.txt">three.js license</a> · <a href="TRUCK-LICENSE.txt">Truck: CC0</a></p></footer>\n""" % (REPO, len(facts["codes"]))
     page = patched("index.html").replace("HEAD</head>", head() + "</head>", 1).replace("NOSCRIPT", "<noscript><div class=\"banner\">The demo needs JavaScript. These %d codes open on a plain page that doesn't.</div>%s</noscript>" % (len(facts["codes"]), codes), 1).replace("AFTER", bye, 1)
     (out / "index.html").write_text(page, encoding="utf-8")
     return out

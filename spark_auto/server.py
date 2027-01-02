@@ -8,6 +8,7 @@ import mimetypes
 import os
 import re
 import secrets
+import socket
 import ssl
 import sys
 import tempfile
@@ -232,6 +233,7 @@ def log_add(path, e):
 
 class Handler(BaseHTTPRequestHandler):
     server_version, sys_version = "SparkAuto", ""
+    timeout = 60                           # seconds a line may sit there without a word
 
     def log_message(self, *a):
         pass
@@ -258,7 +260,31 @@ class Handler(BaseHTTPRequestHandler):
         given = (parse_qs(url.query).get("key") or [""])[0] or (cookie.group(1).strip() if cookie else "")
         return hmac.compare_digest(given.encode(), self.server.key.encode())
 
+    def safely(self, work):
+        """A bug shows up as an error on the page and one line here, not as a dropped line and a page of text."""
+        try:
+            urlparse(self.path)
+        except ValueError:
+            return self.send(400, dict(error="Bad request."))
+        try:
+            work()
+        except OSError as e:                               # the browser went away, or a file can't be read
+            self.close_connection = True
+            if not isinstance(e, (ConnectionError, TimeoutError, ssl.SSLError)):
+                print("Error in %s: %s" % (self.path.split("?")[0], e), file=sys.stderr, flush=True)
+        except Exception as e:
+            print("Error in %s: %r" % (self.path.split("?")[0], e), file=sys.stderr, flush=True)
+            self.send(500, dict(error="Something went wrong inside Spark Auto (%s)." % type(e).__name__))
+
     def do_GET(self):
+        self.safely(self.get)
+
+    do_HEAD = do_GET
+
+    def do_POST(self):
+        self.safely(self.post)
+
+    def get(self):
         url, s = urlparse(self.path), self.server
         if not self.allowed(url):
             return self.send(403, b"Open the full link that Spark Auto printed when it started. It ends in ?key=...", "text/plain")
@@ -296,9 +322,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, dict(error=str(e)))
         self.send(404, dict(error="Not found."))
 
-    do_HEAD = do_GET
-
     def file(self, root, name, extra=(), cache="no-cache"):
+        if "\0" in name or len(name) > 1000:             # no file can have such a name
+            return self.send(404, dict(error="Not found."))
         path = (Path(root) / name).resolve()
         if Path(root).resolve() not in path.parents or not path.is_file():
             return self.send(404, dict(error="Not found."))
@@ -377,7 +403,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(b"data: " + json.dumps(ev, ensure_ascii=False).encode() + b"\n\n")
         self.wfile.flush()
 
-    def do_POST(self):
+    def post(self):
         url, s, origin = urlparse(self.path), self.server, self.headers.get("Origin")
         size = self.headers.get("Content-Length") or "0"
         if not self.allowed(url) or (origin and urlparse(origin).netloc != self.headers.get("Host")):
@@ -390,7 +416,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(size)) or b"{}")
             if not isinstance(body, dict):
                 raise ValueError
-        except ValueError:
+            json.dumps(body, ensure_ascii=False).encode()  # half an emoji can't be saved or sent back, so it stops here
+        except (ValueError, RecursionError):
             return self.send(400, dict(error="Bad request."))
         try:
             if url.path == "/api/chat":
@@ -431,6 +458,10 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads, request_queue_size = True, 128
 
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], OSError):     # a cut line is everyday business, not worth a page of text
+            super().handle_error(request, client_address)
+
 
 def make_server(port=0, lan=False, folder=ROOT / "vehicles", data=ROOT / "my_data", car="", brain=None, serial="", baud=38400):
     srv = Server(("0.0.0.0" if lan else "127.0.0.1", port), Handler)
@@ -441,6 +472,16 @@ def make_server(port=0, lan=False, folder=ROOT / "vehicles", data=ROOT / "my_dat
         srv.key = srv.garage.settings.get("key") or secrets.token_urlsafe(12)
         srv.garage.set(key=srv.key)
     return srv
+
+
+def lan_address():
+    """This computer's address on the home network. Nothing is sent: a UDP 'connect' only picks the network card."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("192.0.2.1", 9))
+            return s.getsockname()[0]
+        except OSError:
+            return "127.0.0.1"
 
 
 def main(argv=None):
@@ -468,9 +509,8 @@ def main(argv=None):
         srv.socket, web = ctx.wrap_socket(srv.socket, server_side=True, do_handshake_on_connect=False), "https"
     print("\n  Spark Auto is running:  %s://localhost:%d\n" % (web, srv.server_port))
     if a.lan:
-        import socket
-        name = socket.gethostname()
-        print("  From another device:    %s://%s:%d/?key=%s\n" % (web, name if "." in name else name + ".local", srv.server_port, srv.key))
+        name = socket.gethostname()                        # a certificate is for a name; without one, the number works on every network
+        print("  From another device:    %s://%s:%d/?key=%s\n" % (web, (name if "." in name else name + ".local") if a.cert else lan_address(), srv.server_port, srv.key))
     print("  Ctrl-C stops it.", flush=True)
     try:
         srv.serve_forever()

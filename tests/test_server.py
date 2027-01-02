@@ -166,3 +166,23 @@ def test_first_start_without_internet_is_one_line(tmp_path):
     py.chmod(0o755)
     r = subprocess.run(["sh", str(tmp_path / "start.sh"), "--port", "1"], capture_output=True, text=True, env=os.environ)
     assert r.stdout.splitlines() == ["Couldn't add pypdf. PDF manuals won't be read this time; text files will.", "started server.py --port 1"] and not r.stderr
+
+
+def test_strange_requests_get_a_short_answer(run, capsys):
+    s = run(lan=True)
+    for path, code in (("/%00", 404), ("/static/%00", 404), ("/static/" + "a" * 5000, 404)):
+        assert call(s, path)[0] == code, path[:12]
+    c = http.client.HTTPConnection("127.0.0.1", s.server_port, timeout=20)
+    for body in (b"{", b"[1]", b"[" * 100000, b'{"a":' * 50000, b'{"title": "\\ud800"}'):
+        c.request("POST", "/api/log", body, {"Content-Type": "application/json"})
+        r = c.getresponse()
+        assert (r.status, json.loads(r.read())) == (400, dict(error="Bad request."))
+    c.close()
+    assert "Traceback" not in capsys.readouterr().err
+
+
+def test_a_bug_shows_up_as_an_error_on_the_page(run, monkeypatch, capsys):
+    s = run()
+    monkeypatch.setattr(s.garage, "list", lambda: 1 / 0)
+    assert call(s, "/api/garage") == (500, dict(error="Something went wrong inside Spark Auto (ZeroDivisionError)."))
+    assert "Traceback" not in capsys.readouterr().err

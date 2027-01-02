@@ -1,5 +1,7 @@
 # Spark Auto
 
+[![License: free for personal use](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue)](LICENSE) [![Commercial use: paid license](https://img.shields.io/badge/commercial_use-paid_license-orange)](COMMERCIAL_LICENSE.md)
+
 See your car in 3D, read its trouble codes, and ask how to fix it. It runs on your own computer: no account, no subscription. After the first start it works offline, unless you point the repair chat at an AI model on the internet.
 
 **[Try it in your browser](https://sparkoslab.github.io/demo/auto/)**, nothing to install: the code lookup, a pretend scan and the 3D demo truck.
@@ -106,6 +108,10 @@ Plain Python and plain JavaScript, no build step. `spark_auto/obd.py` reads the 
 
 This helps you read about your car. It isn't a mechanic. Use jack stands, disconnect the battery when your manual says to, and if a brake, steering or fuel job feels over your head, have it done.
 
-MIT License. The demo truck is CC0. three.js is MIT, in `web/vendor/three`.
+**Free for personal use**: your home, your home lab, learning and hobby projects, under the [PolyForm Noncommercial License 1.0.0](LICENSE). **If you use it to make money, you need a paid license**: [what counts, and how to get one](COMMERCIAL_LICENSE.md).
+
+Everything up to commit [`a7d073d`](https://github.com/sparkoslab/spark-auto/tree/a7d073d) came out under MIT, and those copies stay MIT.
+
+The demo truck is CC0. three.js is MIT, in `web/vendor/three`.
 
 Made by [Spark OS Lab](https://sparkoslab.github.io).
