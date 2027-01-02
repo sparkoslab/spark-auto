@@ -13,7 +13,7 @@ See your car in 3D, read its trouble codes, and ask how to fix it. It runs on yo
 ```
 git clone https://github.com/sparkoslab/spark-auto
 cd spark-auto
-./start.sh
+./start.sh          # on Windows: py server.py
 ```
 
 Then open **http://localhost:8321**. The first start takes a minute: it makes a private `.venv` folder and adds one small package so PDF manuals can be read.

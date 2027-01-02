@@ -5,8 +5,11 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
+import socket
 from conftest import box_glb, pdf
 from spark_auto import assistant
+
+socket.getfqdn = lambda name="": name                       # Python's web server asks the network for this computer's name first, 35 seconds on GitHub's Macs
 
 
 def call(s, path, body=None, host=None, headers=()):

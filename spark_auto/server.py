@@ -16,6 +16,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import assistant, obd, vehicles
@@ -457,6 +458,11 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads, request_queue_size = True, 128
+    allow_reuse_address = sys.platform != "win32"             # on Windows this would let two programs share a port
+
+    def server_bind(self):
+        TCPServer.server_bind(self)                          # the usual one also asks the network for this computer's name, which took 35 seconds on a Mac
+        self.server_name, self.server_port = "localhost", self.server_address[1]
 
     def handle_error(self, request, client_address):
         if not isinstance(sys.exc_info()[1], OSError):     # a cut line is everyday business, not worth a page of text
