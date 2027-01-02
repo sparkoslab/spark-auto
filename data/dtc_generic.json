@@ -809,7 +809,7 @@
   "P0562": {
    "title": "System voltage low",
    "meaning": "The electrical system voltage is below normal while the engine runs.",
-   "severity": "medium",
+   "severity": "high",
    "check_first": [
     "Battery terminals: clean and tight",
     "Battery condition",
