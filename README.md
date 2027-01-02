@@ -18,9 +18,11 @@ cd spark-auto
 
 Then open **http://localhost:8321**. The first start takes a minute: it makes a private `.venv` folder and adds one small package so PDF manuals can be read.
 
-> **Tried:** the demo, on a Mac (Python 3.9) and in a bare Linux container (Python 3.14), clicked through in Chromium and in WebKit, the engine Safari uses. **Not proven yet:** a real Bluetooth scanner on a real car, a real phone, Windows.
+> **Tested on Windows and Linux by GitHub's machines** on January 2, 2027, with Python 3.9 and 3.15 ([the run](https://github.com/sparkoslab/spark-auto/actions/runs/53331457822)): the commands above word for word, the page, Ctrl-C and the app's own tests, except those that need a browser, an extra package or another system. It happens again after every change. On macOS so far only on our own Mac, without all the tests.
+>
+> **Tried:** the demo, on a Mac (Python 3.9) and in a bare Linux container (Python 3.14), clicked through in Chromium and in WebKit, the engine Safari uses. **Not proven yet:** a real Bluetooth scanner on a real car, a real phone, a person at a real Windows computer.
 
-No `start.sh`? `python3 server.py` works too, with nothing to install. You need Python 3.9 or newer, git and a current browser.
+No `start.sh`, or on Windows? `python3 server.py` (Windows: `py server.py`) works too, with nothing to install. PDF manuals also need `pip install pypdf`. You need Python 3.9 or newer, git and a current browser.
 
 ## What you get
 
@@ -43,7 +45,7 @@ No `start.sh`? `python3 server.py` works too, with nothing to install. You need 
 - **There is no data for your car in here.** You bring a 3D model and a repair manual. Without them you still get the scanner, the code list and general advice.
 - **The Bluetooth scanner code hasn't been proven on a real car yet.** It's tested with a simulated scanner only. If yours doesn't connect, open an issue with the scanner's name.
 - **Only engine codes.** Brake, airbag and other maker-only codes need a scanner made for that car.
-- The demo starts on a Mac (Python 3.9) and on a bare Linux container (Python 3.14), and every page was clicked through in Chromium and WebKit. Windows should work (`python server.py`) but hasn't been tried.
+- The demo starts on a Mac (Python 3.9) and on a bare Linux container (Python 3.14), and every page was clicked through in Chromium and WebKit. On Windows GitHub's machines start it and run its tests, but no person has used it there yet.
 
 Our own Auto app uses this same interface on a private 3D model.
 
@@ -61,7 +63,7 @@ Any Bluetooth **LE** (4.0) ELM327 adapter should do, about $20. Plug it in under
 
 - **Computer or Android:** Chrome, Edge or Brave. Safari and Firefox can't use Bluetooth.
 - **iPhone:** the Bluefy browser app.
-- **USB or older Bluetooth adapter:** after the first `./start.sh`, run `.venv/bin/python -m pip install pyserial`, then `./start.sh --serial /dev/ttyUSB0`. On Windows: `pip install pyserial`, then `python server.py --serial COM5`.
+- **USB or older Bluetooth adapter:** after the first `./start.sh`, run `.venv/bin/python -m pip install pyserial`, then `./start.sh --serial /dev/ttyUSB0`. On Windows: `py -m pip install pyserial`, then `py server.py --serial COM5`.
 
 It only ever reads. The commands that clear codes or change settings in the car aren't in the program.
 
