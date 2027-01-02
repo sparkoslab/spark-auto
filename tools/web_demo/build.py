@@ -140,7 +140,7 @@ LOST3D = """const lost3d = e => { $("#car").innerHTML = `<h1>3D</h1><div class="
 PATCH = {   # file -> (old text, new text, how many times) or (first words, last words, new text): everything from the first up to the last
     "app.js": [
         ("await fetch(", "await DEMO.ask(", 2), ("localStorage", "DEMO.store", 3), ('"/static/viewer.js"', '"viewer.js"', 1), ('"Part of the 3D page didn\'t load. Tap 3D to try again."', "DEMO.LOST", 1),
-        ("function show(page) {", "function go(page) {", ROUTE),
+        ("let arriving = true;", "function go(page) {", ROUTE),
         ('page === "car" ? $("#car").innerHTML = `<h1>3D</h1><div class="banner warn gap">${esc(e.message)}</div>` : toast(e.message)', 'page === "car" ? lost3d(e) : toast(e.message)', 1),
         ('async function in3d(kind, id) { show("car"); try { await openCar(); await Viewer[kind](id); } catch (e) { toast(e.message); } }', LOST3D + 'async function in3d(kind, id) { DEMO.wants(); show("car"); try { await openCar(); await Viewer[kind](id); } catch (e) { window.Viewer ? toast(e.message) : lost3d(e); } }', 1),
         # home: the code lookup first, a picture of the truck instead of the truck
@@ -157,7 +157,7 @@ PATCH = {   # file -> (old text, new text, how many times) or (first words, last
         ("Everything you've done to it, newest first. Kept on this computer.", "Try it: what you add here is gone when you close the page. The installed app keeps it on your computer.", 1), ('toast("Saved.")', 'toast("Added, until you close this page.")', 1),
         ('  try { if (f === "look") await look(v.q);', '  if (f !== "log" && !v.q.trim()) { e.target.q.focus(); return toast("Type a code or a few words first."); }\n  try { if (f === "look") await look(v.q);', 1),
         ("let gt = null;", "/* ---- every tap ---- */", GARAGE), ("  if (d.opencar)", '  if ("mycodes" in d)', ""), ("  if (d.page) return go(d.page);", '  if (d.page === "car") DEMO.wants();\n  if (d.page) return go(d.page);\n  if ("again" in d) return Viewer.again();', 1),
-        ("  if (e.target.id === \"model\")", "  const k = e.target.dataset &&", ""), ("    document.title = ", "    const page = location.hash", ""), ('const page = location.hash.slice(1); go($$(".page").some(p => p.id === page) ? page : "home"); poll();', "route(); poll();", 1)],
+        ("  if (e.target.id === \"model\")", "  const k = e.target.dataset &&", ""), ("    document.title = ", "    route(); poll();", "")],
     "viewer.js": [
         (', LIBS = "/static/vendor/three/"', "", 1), ('      if (!window.THREE) await script', "      const groups = read(", '      const say = t => { const w = $("#wait3d"); if (w) w.textContent = t; }; await DEMO.gate($("#wait3d"));\n'), ("const groups = read(THREE, await new THREE.GLTFLoader().loadAsync(CAR.url));", "const file = await DEMO.truck(say), groups = read(THREE, file);", 1),
         ('flat("The 3D model didn\'t open: " + (e.message || e));', "flat(e.message || String(e), true);", 1), ('<button class="btn primary" data-page="garage">Open the garage</button>', '<button class="btn primary" data-again>Try again</button>', 1),

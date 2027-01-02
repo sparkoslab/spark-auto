@@ -37,11 +37,16 @@ const jobRow = id => `<button class="row" data-show3d="job" data-id="${esc(id)}"
 const codeRow = (id, small) => { const e = codeOf(id); return `<button class="row" data-code="${esc(id)}"><span class="g"><span class="code">${esc(id)}</span> <b>${esc(e ? e.title : "Not in the built-in list")}</b>${small ? `<br><span class="faint">${esc(small)}</span>` : ""}</span>${e ? badge(e.urgency) : ""}</button>`; };
 
 /* ---- moving around ---- */
+let arriving = true;                                     /* each page has its own address, so Back and a refresh work */
+const here = () => $$(".page").map(p => p.id).find(p => "#" + p === location.hash) || "home";
 function show(page) {
   $$(".page").forEach(p => p.classList.toggle("on", p.id === page));
   $$(".nav button").forEach(b => { b.classList.toggle("on", b.dataset.page === page); b.toggleAttribute("aria-current", b.dataset.page === page); });
-  history.replaceState(null, "", "#" + page); scrollTo(0, 0);
+  if (!arriving && page !== here()) history.pushState(null, "", "#" + page);
+  scrollTo(0, 0);
 }
+function route() { arriving = true; go(here()); arriving = false; }
+addEventListener("popstate", () => { if (CAR) route(); });
 function go(page) {
   show(page);
   const open = {home, log, garage, scan: async () => drawScan(), lookup: () => look(""), spark: async () => { drawSpark(); drawAi(); }, car: openCar}[page];
@@ -329,7 +334,7 @@ document.addEventListener("submit", async e => {
     const s = await api("/api/start"); CAR = s.car; CODES = s.codes; CMDS = s.cmds; SERIAL = s.serial;
     try { CHAT = JSON.parse(keep.get("chat") || "[]"); } catch { /* start fresh */ }
     document.title = CAR.name + " · Spark Auto";
-    const page = location.hash.slice(1); go($$(".page").some(p => p.id === page) ? page : "home"); poll();
+    route(); poll();
   } catch (e) {      /* a mistake in one car's folder: say what it is, and let them pick another */
     $("#home").innerHTML = `<h1>Spark Auto</h1><div class="banner warn gap">${esc(e.message)}</div><div class="btns"><button class="btn primary" data-page="garage">Open the garage</button></div>`;
   }
